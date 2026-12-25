@@ -1,0 +1,448 @@
+<mxfile host="app.diagrams.net" modified="2026-12-25T12:00:00.000Z" agent="GrokBot" version="24.7.17">
+  <diagram name="系统用例图" id="use-case-diagram">
+    <mxGraphModel dx="1620" dy="860" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1620" pageHeight="860" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys_boundary" value="实训室综合管理系统用例图" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=2;verticalAlign=top;align=center;fontSize=19;fontStyle=1;fontColor=#1F4E79;spacingTop=8;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="210" y="24" width="1200" height="792" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_sys" value="系统管理员" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeColor=#DC2626;strokeWidth=2.2;fontSize=14;fontStyle=1;fontColor=#DC2626;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="60" y="220" width="44" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_lab" value="实训室管理员" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeColor=#2563EB;strokeWidth=2.2;fontSize=14;fontStyle=1;fontColor=#2563EB;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="60" y="530" width="44" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_tch" value="任课教师" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;strokeColor=#16A34A;strokeWidth=2.2;fontSize=14;fontStyle=1;fontColor=#16A34A;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="1516" y="375" width="44" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_pub" value="公共功能（三类角色均可使用）" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.2;dashed=1;verticalAlign=top;align=left;fontSize=12;fontStyle=1;fontColor=#334155;spacingTop=4;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="249" y="108" width="1122" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_login" value="登录系统" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;fontSize=12.5;fontStyle=0;fontColor=#1E293B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="395" y="138" width="190" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_logout" value="安全退出" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;fontSize=12.5;fontStyle=0;fontColor=#1E293B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="715" y="138" width="190" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_dash" value="查看首页数据看板" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;fontSize=12.5;fontStyle=0;fontColor=#1E293B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="1035" y="138" width="190" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_sys" value="系统设置" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.2;dashed=1;verticalAlign=top;align=center;fontSize=13;fontStyle=1;fontColor=#1F4E79;spacingTop=6;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="249" y="212" width="194" height="424" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_user_role" value="用户与角色管理" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.4;fontSize=12;fontColor=#1E293B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="261" y="252" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_dict" value="数据字典维护" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.4;fontSize=12;fontColor=#1E293B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="261" y="326" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_log" value="操作日志查询" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.4;fontSize=12;fontColor=#1E293B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="261" y="400" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_asset" value="固定资产管理" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.2;dashed=1;verticalAlign=top;align=center;fontSize=13;fontStyle=1;fontColor=#1F4E79;spacingTop=6;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="481" y="212" width="194" height="424" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_asset_card" value="录入与查询资产卡片" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.4;fontSize=12;fontColor=#1E293B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="493" y="252" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_asset_stat" value="按类别/年份/部门统计" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.4;fontSize=12;fontColor=#1E293B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="493" y="326" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_asset_dep" value="使用年限与折旧提示" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.4;fontSize=12;fontColor=#1E293B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="493" y="400" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_asset_inv" value="记录资产盘点" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.4;fontSize=12;fontColor=#1E293B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="493" y="474" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_cons" value="耗材管理" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.2;dashed=1;verticalAlign=top;align=center;fontSize=13;fontStyle=1;fontColor=#1F4E79;spacingTop=6;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="713" y="212" width="194" height="424" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_cons_in" value="登记耗材入库" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.4;fontSize=12;fontColor=#1E293B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="725" y="252" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_cons_out" value="登记耗材领用出库" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.4;fontSize=12;fontColor=#1E293B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="725" y="326" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_cons_warn" value="处理低库存预警" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.4;fontSize=12;fontColor=#1E293B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="725" y="400" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_cons_stat" value="月度领用数量与金额统计" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.4;fontSize=12;fontColor=#1E293B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="725" y="474" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_cons_query" value="查询耗材库存" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#2F855A;strokeWidth=1.5;fontSize=12;fontColor=#1E293B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="725" y="548" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_room" value="实训室基本情况" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.2;dashed=1;verticalAlign=top;align=center;fontSize=13;fontStyle=1;fontColor=#1F4E79;spacingTop=6;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="945" y="212" width="194" height="424" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_room_crud" value="维护实训室信息" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.4;fontSize=12;fontColor=#1E293B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="957" y="252" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_room_stat" value="维护实训室状态" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.4;fontSize=12;fontColor=#1E293B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="957" y="326" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_room_query" value="查询实训室与占用情况" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#2F855A;strokeWidth=1.5;fontSize=12;fontColor=#1E293B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="957" y="400" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_equip" value="设备管理" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.2;dashed=1;verticalAlign=top;align=center;fontSize=13;fontStyle=1;fontColor=#1F4E79;spacingTop=6;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="1177" y="212" width="194" height="424" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_eq_crud" value="维护设备台账" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.4;fontSize=12;fontColor=#1E293B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="1189" y="252" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_eq_status" value="变更设备状态" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.4;fontSize=12;fontColor=#1E293B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="1189" y="326" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_eq_query" value="查询设备台账（含闲置）" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#2F855A;strokeWidth=1.5;fontSize=12;fontColor=#1E293B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="1189" y="400" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_eq_borrow" value="办理设备借用与归还" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#2F855A;strokeWidth=1.5;fontSize=12;fontColor=#1E293B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="1189" y="474" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_eq_overdue" value="查看超期借用提醒" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#2F855A;strokeWidth=1.5;fontSize=12;fontColor=#1E293B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="1189" y="548" width="170" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_personal" value="教师个人记录" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.2;dashed=1;verticalAlign=top;align=center;fontSize=13;fontStyle=1;fontColor=#1F4E79;spacingTop=6;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="1177" y="714" width="194" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_personal_rec" value="查看个人借用领用记录" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#2F855A;strokeWidth=1.5;fontSize=12;fontColor=#1E293B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="1189" y="744" width="170" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_note" value="说明：红线—系统管理员（6用例）  |  蓝线—实训室管理员（20用例）  |  绿线—任课教师（9用例，浅绿椭圆为教师可用业务用例）  |  共3类角色、24个用例" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11.5;fontColor=#475569;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="249" y="756" width="900" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="e_11" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#DC2626;strokeWidth=2.2;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0.38;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_sys" target="uc_login">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="164" y="243" />
+              <mxPoint x="164" y="72" />
+              <mxPoint x="467.2" y="72" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_12" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#2563EB;strokeWidth=2.2;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_lab" target="uc_login">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="136" y="550" />
+              <mxPoint x="136" y="84" />
+              <mxPoint x="490.0" y="84" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_13" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#16A34A;strokeWidth=2.2;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=0.62;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_tch" target="uc_login">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1462" y="395" />
+              <mxPoint x="1462" y="96" />
+              <mxPoint x="512.8" y="96" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_14" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#DC2626;strokeWidth=2.2;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0.38;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_sys" target="uc_logout">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="164" y="243" />
+              <mxPoint x="164" y="72" />
+              <mxPoint x="787.2" y="72" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_15" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#2563EB;strokeWidth=2.2;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_lab" target="uc_logout">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="136" y="550" />
+              <mxPoint x="136" y="84" />
+              <mxPoint x="810.0" y="84" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_16" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#16A34A;strokeWidth=2.2;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=0.62;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_tch" target="uc_logout">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1462" y="395" />
+              <mxPoint x="1462" y="96" />
+              <mxPoint x="832.8" y="96" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_17" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#DC2626;strokeWidth=2.2;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0.38;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_sys" target="uc_dash">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="164" y="243" />
+              <mxPoint x="164" y="72" />
+              <mxPoint x="1107.2" y="72" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_18" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#2563EB;strokeWidth=2.2;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_lab" target="uc_dash">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="136" y="550" />
+              <mxPoint x="136" y="84" />
+              <mxPoint x="1130.0" y="84" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_19" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#16A34A;strokeWidth=2.2;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=0.62;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_tch" target="uc_dash">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1462" y="395" />
+              <mxPoint x="1462" y="96" />
+              <mxPoint x="1152.8" y="96" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_20" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#DC2626;strokeWidth=2.2;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_sys" target="uc_user_role">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="228" y="271" />
+              <mxPoint x="228" y="275.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_21" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#DC2626;strokeWidth=2.2;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_sys" target="uc_dict">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="228" y="271" />
+              <mxPoint x="228" y="349.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_22" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#DC2626;strokeWidth=2.2;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_sys" target="uc_log">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="228" y="271" />
+              <mxPoint x="228" y="423.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_23" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#2563EB;strokeWidth=2.2;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_lab" target="uc_asset_card">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="178" y="581" />
+              <mxPoint x="178" y="664" />
+              <mxPoint x="464" y="664" />
+              <mxPoint x="464" y="275.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_24" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#2563EB;strokeWidth=2.2;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_lab" target="uc_asset_stat">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="178" y="581" />
+              <mxPoint x="178" y="664" />
+              <mxPoint x="464" y="664" />
+              <mxPoint x="464" y="349.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_25" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#2563EB;strokeWidth=2.2;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_lab" target="uc_asset_dep">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="178" y="581" />
+              <mxPoint x="178" y="664" />
+              <mxPoint x="464" y="664" />
+              <mxPoint x="464" y="423.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_26" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#2563EB;strokeWidth=2.2;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_lab" target="uc_asset_inv">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="178" y="581" />
+              <mxPoint x="178" y="664" />
+              <mxPoint x="464" y="664" />
+              <mxPoint x="464" y="497.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_27" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#2563EB;strokeWidth=2.2;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_lab" target="uc_cons_in">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="178" y="581" />
+              <mxPoint x="178" y="664" />
+              <mxPoint x="696" y="664" />
+              <mxPoint x="696" y="275.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_28" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#2563EB;strokeWidth=2.2;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_lab" target="uc_cons_out">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="178" y="581" />
+              <mxPoint x="178" y="664" />
+              <mxPoint x="696" y="664" />
+              <mxPoint x="696" y="349.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_29" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#2563EB;strokeWidth=2.2;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_lab" target="uc_cons_warn">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="178" y="581" />
+              <mxPoint x="178" y="664" />
+              <mxPoint x="696" y="664" />
+              <mxPoint x="696" y="423.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_30" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#2563EB;strokeWidth=2.2;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_lab" target="uc_cons_stat">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="178" y="581" />
+              <mxPoint x="178" y="664" />
+              <mxPoint x="696" y="664" />
+              <mxPoint x="696" y="497.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_31" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#2563EB;strokeWidth=2.2;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_lab" target="uc_cons_query">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="178" y="581" />
+              <mxPoint x="178" y="664" />
+              <mxPoint x="696" y="664" />
+              <mxPoint x="696" y="571.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_32" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#2563EB;strokeWidth=2.2;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_lab" target="uc_room_crud">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="178" y="581" />
+              <mxPoint x="178" y="664" />
+              <mxPoint x="932" y="664" />
+              <mxPoint x="932" y="275.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_33" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#2563EB;strokeWidth=2.2;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_lab" target="uc_room_stat">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="178" y="581" />
+              <mxPoint x="178" y="664" />
+              <mxPoint x="932" y="664" />
+              <mxPoint x="932" y="349.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_34" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#2563EB;strokeWidth=2.2;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_lab" target="uc_room_query">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="178" y="581" />
+              <mxPoint x="178" y="664" />
+              <mxPoint x="932" y="664" />
+              <mxPoint x="932" y="423.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_35" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#2563EB;strokeWidth=2.2;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_lab" target="uc_eq_crud">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="178" y="581" />
+              <mxPoint x="178" y="664" />
+              <mxPoint x="1164" y="664" />
+              <mxPoint x="1164" y="275.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_36" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#2563EB;strokeWidth=2.2;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_lab" target="uc_eq_status">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="178" y="581" />
+              <mxPoint x="178" y="664" />
+              <mxPoint x="1164" y="664" />
+              <mxPoint x="1164" y="349.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_37" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#2563EB;strokeWidth=2.2;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_lab" target="uc_eq_query">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="178" y="581" />
+              <mxPoint x="178" y="664" />
+              <mxPoint x="1164" y="664" />
+              <mxPoint x="1164" y="423.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_38" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#2563EB;strokeWidth=2.2;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_lab" target="uc_eq_borrow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="178" y="581" />
+              <mxPoint x="178" y="664" />
+              <mxPoint x="1164" y="664" />
+              <mxPoint x="1164" y="497.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_39" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#2563EB;strokeWidth=2.2;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_lab" target="uc_eq_overdue">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="178" y="581" />
+              <mxPoint x="178" y="664" />
+              <mxPoint x="1164" y="664" />
+              <mxPoint x="1164" y="571.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_40" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#16A34A;strokeWidth=2.2;exitX=0;exitY=0.55;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_tch" target="uc_eq_query">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1442" y="418" />
+              <mxPoint x="1442" y="423.0" />
+              <mxPoint x="1392" y="423.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_41" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#16A34A;strokeWidth=2.2;exitX=0;exitY=0.55;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_tch" target="uc_eq_borrow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1442" y="418" />
+              <mxPoint x="1442" y="497.0" />
+              <mxPoint x="1392" y="497.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_42" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#16A34A;strokeWidth=2.2;exitX=0;exitY=0.55;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_tch" target="uc_eq_overdue">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1442" y="418" />
+              <mxPoint x="1442" y="571.0" />
+              <mxPoint x="1392" y="571.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_43" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#16A34A;strokeWidth=2.2;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_tch" target="uc_personal_rec">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1442" y="434" />
+              <mxPoint x="1442" y="766.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_44" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#16A34A;strokeWidth=2.2;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_tch" target="uc_room_query">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1442" y="434" />
+              <mxPoint x="1442" y="688" />
+              <mxPoint x="1148" y="688" />
+              <mxPoint x="1148" y="423.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_45" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#16A34A;strokeWidth=2.2;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_tch" target="uc_cons_query">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1442" y="434" />
+              <mxPoint x="1442" y="688" />
+              <mxPoint x="916" y="688" />
+              <mxPoint x="916" y="571.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
