@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="er-diagram" name="数据库E-R图">
+    <mxGraphModel dx="1422" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2220" pageHeight="1460" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="实训室综合管理系统 — 数据库物理 E-R 图（MySQL 8.0 / InnoDB / 13张表）" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=24;fontStyle=1;fontColor=#0F172A;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="0" y="18" width="2220" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="25本科计科1班 · 625小组 · 实线：业务主从外键关系（1:N） · 紫色虚线：用户操作/借用/领用关联总线（sys_user 1:N 业务记录）" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#475569;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="0" y="58" width="2220" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_role" value="sys_role（角色表）" style="shape=table;startSize=38;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;rounded=1;arcSize=6;fillColor=#5B21B6;fontColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="50" y="104" width="325" height="224" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_role_r0" value="[PK] id : BIGINT" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FAF5FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#B91C1C;" vertex="1" parent="tbl_sys_role">
+          <mxGeometry x="0" y="38" width="325" height="37" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_role_r1" value="[UK] role_code : VARCHAR(32)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FAF5FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#0F766E;" vertex="1" parent="tbl_sys_role">
+          <mxGeometry x="0" y="75" width="325" height="37" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_role_r2" value="      role_name : VARCHAR(50)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FAF5FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_sys_role">
+          <mxGeometry x="0" y="112" width="325" height="37" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_role_r3" value="      permission_scope : TEXT" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FAF5FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_sys_role">
+          <mxGeometry x="0" y="149" width="325" height="37" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_role_r4" value="      status : TINYINT (0/1)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FAF5FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_sys_role">
+          <mxGeometry x="0" y="186" width="325" height="37" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_user_role" value="sys_user_role（用户角色关联表）" style="shape=table;startSize=38;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;rounded=1;arcSize=6;fillColor=#5B21B6;fontColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="460" y="118" width="305" height="196" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_user_role_r0" value="[PK] id : BIGINT" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FAF5FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#B91C1C;" vertex="1" parent="tbl_sys_user_role">
+          <mxGeometry x="0" y="38" width="305" height="39" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_user_role_r1" value="[FK,UK] user_id : BIGINT" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FAF5FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#6D28D9;" vertex="1" parent="tbl_sys_user_role">
+          <mxGeometry x="0" y="77" width="305" height="39" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_user_role_r2" value="[FK,UK] role_id : BIGINT" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FAF5FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#6D28D9;" vertex="1" parent="tbl_sys_user_role">
+          <mxGeometry x="0" y="116" width="305" height="39" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_user_role_r3" value="      created_at : DATETIME" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FAF5FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_sys_user_role">
+          <mxGeometry x="0" y="155" width="305" height="39" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_user" value="sys_user（用户表）" style="shape=table;startSize=38;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;rounded=1;arcSize=6;fillColor=#5B21B6;fontColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="880" y="104" width="380" height="252" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_user_r0" value="[PK] id : BIGINT" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FAF5FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#B91C1C;" vertex="1" parent="tbl_sys_user">
+          <mxGeometry x="0" y="38" width="380" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_user_r1" value="[UK] username : VARCHAR(50)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FAF5FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#0F766E;" vertex="1" parent="tbl_sys_user">
+          <mxGeometry x="0" y="73" width="380" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_user_r2" value="      password_hash : VARCHAR(100)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FAF5FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_sys_user">
+          <mxGeometry x="0" y="108" width="380" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_user_r3" value="      real_name : VARCHAR(50)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FAF5FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_sys_user">
+          <mxGeometry x="0" y="143" width="380" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_user_r4" value="      department : VARCHAR(64)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FAF5FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_sys_user">
+          <mxGeometry x="0" y="178" width="380" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_user_r5" value="      status : TINYINT (0/1)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FAF5FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_sys_user">
+          <mxGeometry x="0" y="213" width="380" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_oper_log" value="sys_oper_log（操作日志表）" style="shape=table;startSize=38;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;rounded=1;arcSize=6;fillColor=#5B21B6;fontColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1375" y="104" width="370" height="252" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_oper_log_r0" value="[PK] id : BIGINT" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FAF5FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#B91C1C;" vertex="1" parent="tbl_sys_oper_log">
+          <mxGeometry x="0" y="38" width="370" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_oper_log_r1" value="[FK] operator_id : BIGINT" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FAF5FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#6D28D9;" vertex="1" parent="tbl_sys_oper_log">
+          <mxGeometry x="0" y="73" width="370" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_oper_log_r2" value="      module_name : VARCHAR(50)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FAF5FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_sys_oper_log">
+          <mxGeometry x="0" y="108" width="370" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_oper_log_r3" value="      oper_content : VARCHAR(500)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FAF5FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_sys_oper_log">
+          <mxGeometry x="0" y="143" width="370" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_oper_log_r4" value="      oper_result : VARCHAR(16)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FAF5FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_sys_oper_log">
+          <mxGeometry x="0" y="178" width="370" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_oper_log_r5" value="      oper_time : DATETIME" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FAF5FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_sys_oper_log">
+          <mxGeometry x="0" y="213" width="370" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_dict" value="sys_dict（数据字典表）" style="shape=table;startSize=38;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;rounded=1;arcSize=6;fillColor=#5B21B6;fontColor=#FFFFFF;strokeColor=#7C3AED;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1825" y="104" width="345" height="252" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_dict_r0" value="[PK] id : BIGINT" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FAF5FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#B91C1C;" vertex="1" parent="tbl_sys_dict">
+          <mxGeometry x="0" y="38" width="345" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_dict_r1" value="[UK] dict_type : VARCHAR(50)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FAF5FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#0F766E;" vertex="1" parent="tbl_sys_dict">
+          <mxGeometry x="0" y="73" width="345" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_dict_r2" value="[UK] dict_code : VARCHAR(50)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FAF5FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#0F766E;" vertex="1" parent="tbl_sys_dict">
+          <mxGeometry x="0" y="108" width="345" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_dict_r3" value="      dict_name : VARCHAR(100)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FAF5FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_sys_dict">
+          <mxGeometry x="0" y="143" width="345" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_dict_r4" value="      sort_order : INT" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FAF5FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_sys_dict">
+          <mxGeometry x="0" y="178" width="345" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_sys_dict_r5" value="      status : TINYINT (0/1)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FAF5FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_sys_dict">
+          <mxGeometry x="0" y="213" width="345" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_lab_room" value="lab_room（实训室表）" style="shape=table;startSize=38;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;rounded=1;arcSize=6;fillColor=#1E40AF;fontColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="50" y="485" width="410" height="280" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_lab_room_r0" value="[PK] id : BIGINT" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#EFF6FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#B91C1C;" vertex="1" parent="tbl_lab_room">
+          <mxGeometry x="0" y="38" width="410" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_lab_room_r1" value="[UK] room_code : VARCHAR(32)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#EFF6FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#0F766E;" vertex="1" parent="tbl_lab_room">
+          <mxGeometry x="0" y="72" width="410" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_lab_room_r2" value="      room_name : VARCHAR(100)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#EFF6FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_lab_room">
+          <mxGeometry x="0" y="106" width="410" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_lab_room_r3" value="      floor_no : VARCHAR(20)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#EFF6FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_lab_room">
+          <mxGeometry x="0" y="140" width="410" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_lab_room_r4" value="      capacity : INT (&gt;0)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#EFF6FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_lab_room">
+          <mxGeometry x="0" y="174" width="410" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_lab_room_r5" value="      status : VARCHAR(16)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#EFF6FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_lab_room">
+          <mxGeometry x="0" y="208" width="410" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_lab_room_r6" value="      occupancy_info : VARCHAR(200)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#EFF6FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_lab_room">
+          <mxGeometry x="0" y="242" width="410" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_equipment" value="equipment（设备台账表）" style="shape=table;startSize=38;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;rounded=1;arcSize=6;fillColor=#1E40AF;fontColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="575" y="485" width="425" height="280" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_equipment_r0" value="[PK] id : BIGINT" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#EFF6FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#B91C1C;" vertex="1" parent="tbl_equipment">
+          <mxGeometry x="0" y="38" width="425" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_equipment_r1" value="[UK] equipment_code : VARCHAR(32)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#EFF6FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#0F766E;" vertex="1" parent="tbl_equipment">
+          <mxGeometry x="0" y="72" width="425" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_equipment_r2" value="      equipment_name : VARCHAR(100)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#EFF6FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_equipment">
+          <mxGeometry x="0" y="106" width="425" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_equipment_r3" value="      category_code : VARCHAR(50)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#EFF6FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_equipment">
+          <mxGeometry x="0" y="140" width="425" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_equipment_r4" value="[FK] room_id : BIGINT" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#EFF6FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#6D28D9;" vertex="1" parent="tbl_equipment">
+          <mxGeometry x="0" y="174" width="425" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_equipment_r5" value="      status : VARCHAR(16)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#EFF6FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_equipment">
+          <mxGeometry x="0" y="208" width="425" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_equipment_r6" value="      purchase_date : DATE" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#EFF6FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_equipment">
+          <mxGeometry x="0" y="242" width="425" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_fixed_asset" value="fixed_asset（固定资产卡片表）" style="shape=table;startSize=38;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;rounded=1;arcSize=6;fillColor=#9A3412;fontColor=#FFFFFF;strokeColor=#EA580C;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="485" width="445" height="280" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_fixed_asset_r0" value="[PK] id : BIGINT" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FFF7ED;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#B91C1C;" vertex="1" parent="tbl_fixed_asset">
+          <mxGeometry x="0" y="38" width="445" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_fixed_asset_r1" value="[UK] asset_code : VARCHAR(32)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FFF7ED;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#0F766E;" vertex="1" parent="tbl_fixed_asset">
+          <mxGeometry x="0" y="72" width="445" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_fixed_asset_r2" value="      asset_name : VARCHAR(100)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FFF7ED;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_fixed_asset">
+          <mxGeometry x="0" y="106" width="445" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_fixed_asset_r3" value="      asset_category : VARCHAR(50)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FFF7ED;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_fixed_asset">
+          <mxGeometry x="0" y="140" width="445" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_fixed_asset_r4" value="      purchase_year / dept : SMALLINT/VARCHAR" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FFF7ED;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_fixed_asset">
+          <mxGeometry x="0" y="174" width="445" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_fixed_asset_r5" value="      original_value / life : DECIMAL / INT" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FFF7ED;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_fixed_asset">
+          <mxGeometry x="0" y="208" width="445" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_fixed_asset_r6" value="[FK] room_id : BIGINT (可空)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FFF7ED;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#6D28D9;" vertex="1" parent="tbl_fixed_asset">
+          <mxGeometry x="0" y="242" width="445" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_consumable" value="consumable（耗材台账表）" style="shape=table;startSize=38;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;rounded=1;arcSize=6;fillColor=#166534;fontColor=#FFFFFF;strokeColor=#16A34A;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1695" y="485" width="475" height="280" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_consumable_r0" value="[PK] id : BIGINT" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#F0FDF4;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#B91C1C;" vertex="1" parent="tbl_consumable">
+          <mxGeometry x="0" y="38" width="475" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_consumable_r1" value="[UK] consumable_code : VARCHAR(32)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#F0FDF4;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#0F766E;" vertex="1" parent="tbl_consumable">
+          <mxGeometry x="0" y="72" width="475" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_consumable_r2" value="      consumable_name : VARCHAR(100)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#F0FDF4;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_consumable">
+          <mxGeometry x="0" y="106" width="475" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_consumable_r3" value="      spec_model / unit : VARCHAR" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#F0FDF4;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_consumable">
+          <mxGeometry x="0" y="140" width="475" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_consumable_r4" value="      ref_price : DECIMAL (&gt;0)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#F0FDF4;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_consumable">
+          <mxGeometry x="0" y="174" width="475" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_consumable_r5" value="      current_stock : INT (&gt;=0)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#F0FDF4;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_consumable">
+          <mxGeometry x="0" y="208" width="475" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_consumable_r6" value="      min_stock_threshold : INT (&gt;=0)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#F0FDF4;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_consumable">
+          <mxGeometry x="0" y="242" width="475" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_equipment_status_log" value="equipment_status_log（设备状态变更记录表）" style="shape=table;startSize=38;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;rounded=1;arcSize=6;fillColor=#1E40AF;fontColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="50" y="900" width="440" height="280" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_equipment_status_log_r0" value="[PK] id : BIGINT" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#EFF6FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#B91C1C;" vertex="1" parent="tbl_equipment_status_log">
+          <mxGeometry x="0" y="38" width="440" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_equipment_status_log_r1" value="[FK] equipment_id : BIGINT" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#EFF6FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#6D28D9;" vertex="1" parent="tbl_equipment_status_log">
+          <mxGeometry x="0" y="72" width="440" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_equipment_status_log_r2" value="      before_status : VARCHAR(16)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#EFF6FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_equipment_status_log">
+          <mxGeometry x="0" y="106" width="440" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_equipment_status_log_r3" value="      after_status : VARCHAR(16)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#EFF6FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_equipment_status_log">
+          <mxGeometry x="0" y="140" width="440" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_equipment_status_log_r4" value="      change_reason : VARCHAR(300)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#EFF6FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_equipment_status_log">
+          <mxGeometry x="0" y="174" width="440" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_equipment_status_log_r5" value="[FK] operator_id : BIGINT" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#EFF6FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#6D28D9;" vertex="1" parent="tbl_equipment_status_log">
+          <mxGeometry x="0" y="208" width="440" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_equipment_status_log_r6" value="      change_time : DATETIME" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#EFF6FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_equipment_status_log">
+          <mxGeometry x="0" y="242" width="440" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_equipment_borrow" value="equipment_borrow（设备借用归还记录表）" style="shape=table;startSize=38;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;rounded=1;arcSize=6;fillColor=#1E40AF;fontColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="555" y="900" width="455" height="280" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_equipment_borrow_r0" value="[PK] id : BIGINT" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#EFF6FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#B91C1C;" vertex="1" parent="tbl_equipment_borrow">
+          <mxGeometry x="0" y="38" width="455" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_equipment_borrow_r1" value="[UK] borrow_no : VARCHAR(32)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#EFF6FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#0F766E;" vertex="1" parent="tbl_equipment_borrow">
+          <mxGeometry x="0" y="72" width="455" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_equipment_borrow_r2" value="[FK] equipment_id : BIGINT" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#EFF6FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#6D28D9;" vertex="1" parent="tbl_equipment_borrow">
+          <mxGeometry x="0" y="106" width="455" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_equipment_borrow_r3" value="[FK] borrower_id : BIGINT" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#EFF6FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#6D28D9;" vertex="1" parent="tbl_equipment_borrow">
+          <mxGeometry x="0" y="140" width="455" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_equipment_borrow_r4" value="[FK] handler_id : BIGINT" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#EFF6FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#6D28D9;" vertex="1" parent="tbl_equipment_borrow">
+          <mxGeometry x="0" y="174" width="455" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_equipment_borrow_r5" value="      borrow_time / due_time : DATETIME" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#EFF6FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_equipment_borrow">
+          <mxGeometry x="0" y="208" width="455" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_equipment_borrow_r6" value="      borrow_status : VARCHAR(16)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#EFF6FF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_equipment_borrow">
+          <mxGeometry x="0" y="242" width="455" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_asset_inventory" value="asset_inventory（资产盘点记录表）" style="shape=table;startSize=38;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;rounded=1;arcSize=6;fillColor=#9A3412;fontColor=#FFFFFF;strokeColor=#EA580C;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="900" width="445" height="252" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_asset_inventory_r0" value="[PK] id : BIGINT" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FFF7ED;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#B91C1C;" vertex="1" parent="tbl_asset_inventory">
+          <mxGeometry x="0" y="38" width="445" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_asset_inventory_r1" value="[UK] inventory_no : VARCHAR(32)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FFF7ED;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#0F766E;" vertex="1" parent="tbl_asset_inventory">
+          <mxGeometry x="0" y="73" width="445" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_asset_inventory_r2" value="[FK] asset_id : BIGINT" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FFF7ED;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#6D28D9;" vertex="1" parent="tbl_asset_inventory">
+          <mxGeometry x="0" y="108" width="445" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_asset_inventory_r3" value="      inventory_date : DATE" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FFF7ED;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_asset_inventory">
+          <mxGeometry x="0" y="143" width="445" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_asset_inventory_r4" value="      inventory_result : VARCHAR(16)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FFF7ED;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_asset_inventory">
+          <mxGeometry x="0" y="178" width="445" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_asset_inventory_r5" value="[FK] inspector_id : BIGINT" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#FFF7ED;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#6D28D9;" vertex="1" parent="tbl_asset_inventory">
+          <mxGeometry x="0" y="213" width="445" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_consumable_stock_record" value="consumable_stock_record（耗材出入库记录表）" style="shape=table;startSize=38;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=1;fontStyle=1;align=center;resizeLast=1;rounded=1;arcSize=6;fillColor=#166534;fontColor=#FFFFFF;strokeColor=#16A34A;strokeWidth=2;fontFamily=Microsoft YaHei;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1695" y="900" width="475" height="280" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_consumable_stock_record_r0" value="[PK] id : BIGINT" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#F0FDF4;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#B91C1C;" vertex="1" parent="tbl_consumable_stock_record">
+          <mxGeometry x="0" y="38" width="475" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_consumable_stock_record_r1" value="[UK] record_no : VARCHAR(32)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#F0FDF4;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#0F766E;" vertex="1" parent="tbl_consumable_stock_record">
+          <mxGeometry x="0" y="72" width="475" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_consumable_stock_record_r2" value="[FK] consumable_id : BIGINT" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#F0FDF4;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#6D28D9;" vertex="1" parent="tbl_consumable_stock_record">
+          <mxGeometry x="0" y="106" width="475" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_consumable_stock_record_r3" value="      record_type : VARCHAR(16)" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#F0FDF4;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_consumable_stock_record">
+          <mxGeometry x="0" y="140" width="475" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_consumable_stock_record_r4" value="      quantity / total_amount : INT / DECIMAL" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#F0FDF4;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_consumable_stock_record">
+          <mxGeometry x="0" y="174" width="475" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_consumable_stock_record_r5" value="[FK] recipient_id / operator_id : BIGINT" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#F0FDF4;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#6D28D9;" vertex="1" parent="tbl_consumable_stock_record">
+          <mxGeometry x="0" y="208" width="475" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl_consumable_stock_record_r6" value="      record_time : DATETIME" style="text;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;fillColor=#F0FDF4;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=0;fontColor=#1E293B;" vertex="1" parent="tbl_consumable_stock_record">
+          <mxGeometry x="0" y="242" width="475" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_role_ur" value="1:N role_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#6D28D9;strokeWidth=2.2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#6D28D9;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_sys_role" target="tbl_sys_user_role">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_user_ur" value="1:N user_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#6D28D9;strokeWidth=2.2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#6D28D9;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_sys_user" target="tbl_sys_user_role">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_user_log" value="1:N operator_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#6D28D9;strokeWidth=2.2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#6D28D9;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_sys_user" target="tbl_sys_oper_log">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_room_equip" value="1:N room_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#1D4ED8;strokeWidth=2.2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#1D4ED8;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_lab_room" target="tbl_equipment">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_room_asset" value="1:N room_id（可空 / SET NULL）" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#2563EB;strokeWidth=2.2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#2563EB;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_lab_room" target="tbl_fixed_asset">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="255" y="428"/>
+              <mxPoint x="1362" y="428"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_equip_slog" value="1:N equipment_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#0369A1;strokeWidth=2.2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#0369A1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_equipment" target="tbl_equipment_status_log">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="685" y="828"/>
+              <mxPoint x="270" y="828"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_equip_borrow" value="1:N equipment_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#0369A1;strokeWidth=2.2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#0369A1;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_equipment" target="tbl_equipment_borrow">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_asset_inv" value="1:N asset_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#EA580C;strokeWidth=2.2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#EA580C;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_fixed_asset" target="tbl_asset_inventory">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_cons_csr" value="1:N consumable_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#16A34A;strokeWidth=2.2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#16A34A;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_consumable" target="tbl_consumable_stock_record">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_user_slog" value="1:N operator_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#7C3AED;strokeWidth=2.2;dashed=1;dashPattern=8 5;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#7C3AED;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_sys_user" target="tbl_equipment_status_log">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1070" y="1280"/>
+              <mxPoint x="270" y="1280"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_user_borrow" value="1:N borrower_id / handler_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#7C3AED;strokeWidth=2.2;dashed=1;dashPattern=8 5;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#7C3AED;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_sys_user" target="tbl_equipment_borrow">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1070" y="1280"/>
+              <mxPoint x="782" y="1280"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_user_inv" value="1:N inspector_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#7C3AED;strokeWidth=2.2;dashed=1;dashPattern=8 5;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#7C3AED;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_sys_user" target="tbl_asset_inventory">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1070" y="1280"/>
+              <mxPoint x="1362" y="1280"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_user_csr" value="1:N operator_id / recipient_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;strokeColor=#7C3AED;strokeWidth=2.2;dashed=1;dashPattern=8 5;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#7C3AED;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tbl_sys_user" target="tbl_consumable_stock_record">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1070" y="1280"/>
+              <mxPoint x="1932" y="1280"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend" value="图例：  ■ 紫色：系统设置与权限域（5张表）   ■ 蓝色：实训室与设备管理域（4张表）   ■ 橙色：固定资产管理域（2张表）   ■ 绿色：耗材管理域（2张表）   |   PK=主键  FK=外键  UK=唯一约束   |   共13张数据表、13组外键关系（均采用 MySQL 8.0 InnoDB）" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="50" y="1368" width="2120" height="52" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
