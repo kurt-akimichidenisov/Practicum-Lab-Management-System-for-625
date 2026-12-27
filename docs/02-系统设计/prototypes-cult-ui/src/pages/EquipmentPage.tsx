@@ -19,7 +19,6 @@ import { SidePanel } from "@/components/ui/side-panel"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { TextureButton } from "@/components/ui/texture-button"
 import type { Equipment, EquipmentStatus } from "@/data/types"
-import { formatMoney } from "@/lib/format"
 import { dictName, useStore } from "@/store"
 
 export function EquipmentPage() {
@@ -51,16 +50,14 @@ export function EquipmentPage() {
     })
   }, [equipment, roomId, category, status, keyword])
 
-  const rows = paginate(filtered, page, 10)
+  const rows = paginate(filtered, page, 8)
   const logs = selected ? statusLogs.filter((l) => l.equipment_id === selected.id) : []
 
   return (
     <div className="space-y-5">
       <div>
         <h1 id="main-heading" tabIndex={-1} className="text-2xl font-semibold">设备台账与状态变更</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          维护设备台账。变更状态（在用、闲置、维修、报废）并自动留存状态变更记录。
-        </p>
+        <p className="mt-1 text-sm text-muted-foreground">查看设备台账并变更状态。</p>
       </div>
       <search>
         <form className="flex flex-wrap items-end gap-3" onSubmit={(e) => { e.preventDefault(); setPage(1) }}>
@@ -120,18 +117,16 @@ export function EquipmentPage() {
         </form>
       </search>
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_auto]">
+          <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
         <div className="table-region rounded-xl border bg-card" tabIndex={0} role="region" aria-label="设备台账">
           <Table>
             <caption className="sr-only">设备台账</caption>
             <TableHeader>
               <TableRow>
-                <TableHead scope="col">设备编号</TableHead>
-                <TableHead scope="col">设备名称</TableHead>
-                <TableHead scope="col">类别</TableHead>
-                <TableHead scope="col">所属实训室</TableHead>
+                <TableHead scope="col">编号</TableHead>
+                <TableHead scope="col">名称</TableHead>
+                <TableHead scope="col">实训室</TableHead>
                 <TableHead scope="col">状态</TableHead>
-                <TableHead scope="col">单价（元）</TableHead>
                 <TableHead scope="col">操作</TableHead>
               </TableRow>
             </TableHeader>
@@ -144,10 +139,8 @@ export function EquipmentPage() {
                     </button>
                   </TableCell>
                   <TableCell>{item.equipment_name}</TableCell>
-                  <TableCell>{dictName(dicts, "equipment_category", item.category_code)}</TableCell>
                   <TableCell>{rooms.find((r) => r.id === item.room_id)?.room_code}</TableCell>
                   <TableCell><StatusBadge label={item.status} /></TableCell>
-                  <TableCell className="tabular-nums">{formatMoney(item.unit_price)}</TableCell>
                   <TableCell className="space-x-2">
                     {canWrite ? <button type="button" className="text-sm underline" onClick={() => setEditing(item)}>编辑</button> : null}
                     <button type="button" className="text-sm underline" onClick={() => { setSelected(item); setNextStatus(item.status); setPanelOpen(true) }}>
@@ -210,7 +203,7 @@ export function EquipmentPage() {
                       <p>{log.change_time}</p>
                       <p>{log.before_status} → {log.after_status}</p>
                       <p className="text-muted-foreground">{log.change_reason}</p>
-                      <p className="text-xs text-muted-foreground">操作人：{log.operator_name}</p>
+                      <p className="text-xs text-muted-foreground">{log.operator_name}</p>
                     </li>
                   ))}
                   {logs.length === 0 ? <li className="text-muted-foreground">暂无变更记录</li> : null}
@@ -220,7 +213,7 @@ export function EquipmentPage() {
           ) : <p className="px-4 pb-4 text-sm text-muted-foreground">请选择设备。</p>}
         </SidePanel>
       </div>
-      <Pager total={filtered.length} page={page} pageSize={10} onPage={setPage} />
+      <Pager total={filtered.length} page={page} pageSize={8} onPage={setPage} />
 
       <Modal open={Boolean(editing)} title={editing?.id ? "编辑设备" : "新增设备"} onClose={() => setEditing(null)} footer={
         <>

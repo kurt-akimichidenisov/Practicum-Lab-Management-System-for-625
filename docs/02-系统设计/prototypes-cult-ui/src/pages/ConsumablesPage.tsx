@@ -19,6 +19,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { TextureButton } from "@/components/ui/texture-button"
 import type { Consumable, StockType } from "@/data/types"
 import { formatMoney } from "@/lib/format"
+import { userLabel } from "@/data/mock"
 import { useStore } from "@/store"
 
 export function ConsumablesPage() {
@@ -41,7 +42,7 @@ export function ConsumablesPage() {
     if (keyword && !`${c.consumable_code}${c.consumable_name}${c.spec_model}`.includes(keyword)) return false
     return true
   }), [consumables, keyword, onlyLow])
-  const rows = paginate(filtered, page, 10)
+  const rows = paginate(filtered, page, 6)
   const myRecords = stockRecords.filter((r) => session?.role !== "TEACHER" || r.recipient_id === session.id)
   const monthOut = stockRecords.filter((r) => r.record_type === "领用出库" && r.record_time.startsWith("2026-12"))
   const monthQty = monthOut.reduce((s, r) => s + r.quantity, 0)
@@ -51,7 +52,7 @@ export function ConsumablesPage() {
     <div className="space-y-5">
       <div>
         <h1 id="main-heading" tabIndex={-1} className="text-2xl font-semibold">耗材台账与出入库</h1>
-        <p className="mt-1 text-sm text-muted-foreground">维护耗材台账与实时库存。登记入库与领用出库，库存低于下限自动预警。</p>
+        <p className="mt-1 text-sm text-muted-foreground">查看库存，并登记入库或领用出库。</p>
       </div>
 
       {low.length > 0 ? (
@@ -88,18 +89,16 @@ export function ConsumablesPage() {
         </form>
       </search>
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_auto]">
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
         <div className="table-region rounded-xl border bg-card" tabIndex={0} role="region" aria-label="耗材台账">
           <Table>
             <caption className="sr-only">耗材台账</caption>
             <TableHeader>
               <TableRow>
-                <TableHead scope="col">耗材编号</TableHead>
-                <TableHead scope="col">名称规格</TableHead>
-                <TableHead scope="col">单位</TableHead>
-                <TableHead scope="col">参考单价</TableHead>
-                <TableHead scope="col">当前库存 / 预警下限</TableHead>
-                <TableHead scope="col">预警状态</TableHead>
+                <TableHead scope="col">编号</TableHead>
+                <TableHead scope="col">名称</TableHead>
+                <TableHead scope="col">库存</TableHead>
+                <TableHead scope="col">状态</TableHead>
                 <TableHead scope="col">操作</TableHead>
               </TableRow>
             </TableHeader>
@@ -109,12 +108,7 @@ export function ConsumablesPage() {
                 return (
                   <TableRow key={item.id}>
                     <TableCell>{item.consumable_code}</TableCell>
-                    <TableCell>
-                      <div>{item.consumable_name}</div>
-                      <div className="text-xs text-muted-foreground">{item.spec_model}</div>
-                    </TableCell>
-                    <TableCell>{item.unit}</TableCell>
-                    <TableCell>{formatMoney(item.ref_price)}</TableCell>
+                    <TableCell>{item.consumable_name}</TableCell>
                     <TableCell className="tabular-nums">{item.current_stock} / {item.min_stock_threshold}</TableCell>
                     <TableCell><StatusBadge label={warn ? "低库存" : "库存正常"} alert={warn} /></TableCell>
                     <TableCell>
@@ -180,17 +174,17 @@ export function ConsumablesPage() {
                   <HaloFieldLabel htmlFor="recipient">领用人 *</HaloFieldLabel>
                   <HaloFieldContent>
                     <HaloSelect value={recipient} onValueChange={(v) => setRecipient(String(v))}>
-                      <HaloSelectTrigger id="recipient"><HaloSelectValue>{users.find((u) => String(u.id) === recipient)?.real_name ?? "请选择领用人"}</HaloSelectValue></HaloSelectTrigger>
+                      <HaloSelectTrigger id="recipient"><HaloSelectValue>{recipient ? userLabel(Number(recipient)) : "请选择领用人"}</HaloSelectValue></HaloSelectTrigger>
                       <HaloSelectContent>
                         {users.filter((u) => u.role === "TEACHER" && u.status === 1).map((u, index) => (
-                          <HaloSelectItem key={u.id} value={String(u.id)} index={index}>{u.real_name} · {u.department}</HaloSelectItem>
+                          <HaloSelectItem key={u.id} value={String(u.id)} index={index}>{userLabel(u.id)}</HaloSelectItem>
                         ))}
                       </HaloSelectContent>
                     </HaloSelect>
                   </HaloFieldContent>
                 </HaloField>
               ) : null}
-              <p className="text-sm">总金额 {formatMoney(qty * price)}（前端仅预览，原型内按数量 × 单价计算）</p>
+              <p className="text-sm">总金额 {formatMoney(qty * price)}</p>
               <HaloField>
                 <HaloFieldLabel htmlFor="cs-remark">用途备注</HaloFieldLabel>
                 <HaloFieldContent><HaloTextarea id="cs-remark" value={remark} onChange={(e) => setRemark(e.target.value)} /></HaloFieldContent>
@@ -200,7 +194,7 @@ export function ConsumablesPage() {
           </SidePanel>
         ) : null}
       </div>
-      <Pager total={filtered.length} page={page} pageSize={10} onPage={setPage} />
+      <Pager total={filtered.length} page={page} pageSize={6} onPage={setPage} />
 
       <div className="table-region rounded-xl border bg-card" tabIndex={0} role="region" aria-label="出入库明细">
         <Table>
@@ -216,7 +210,7 @@ export function ConsumablesPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {myRecords.slice(0, 8).map((r) => (
+            {myRecords.slice(0, 4).map((r) => (
               <TableRow key={r.id}>
                 <TableCell>{r.record_no}</TableCell>
                 <TableCell>{consumables.find((c) => c.id === r.consumable_id)?.consumable_name}</TableCell>

@@ -17,7 +17,7 @@ type PanelContainerProps = {
 
 const sectionVariants = {
   open: {
-    width: "97%",
+    width: "320px",
     transition: {
       duration: 0.3,
       ease: [0.42, 0, 0.58, 1] as const,

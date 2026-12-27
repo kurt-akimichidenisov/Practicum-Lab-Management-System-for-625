@@ -54,15 +54,13 @@ export function LabsPage() {
     })
   }, [rooms, floor, status, keyword])
 
-  const rows = paginate(filtered, page, 10)
+  const rows = paginate(filtered, page, 6)
 
   return (
     <div className="space-y-5">
       <div>
         <h1 id="main-heading" tabIndex={-1} className="text-2xl font-semibold">实训室管理</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          维护实训室基础信息、状态与当前占用情况。{canWrite ? "支持按楼层、状态、名称组合查询。" : "当前角色仅可查询与查看详情。"}
-        </p>
+        <p className="mt-1 text-sm text-muted-foreground">查看和维护实训室。</p>
       </div>
 
       <HaloTabs defaultValue="list">
@@ -115,18 +113,16 @@ export function LabsPage() {
             </form>
           </search>
 
-          <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_auto]">
+          <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
             <div className="table-region rounded-xl border bg-card" tabIndex={0} role="region" aria-label="实训室列表">
               <Table>
                 <caption className="sr-only">实训室台账</caption>
                 <TableHeader>
                   <TableRow>
-                    <TableHead scope="col">实训室编号</TableHead>
-                    <TableHead scope="col">实训室名称</TableHead>
-                    <TableHead scope="col">楼栋楼层</TableHead>
-                    <TableHead scope="col">容纳人数</TableHead>
+                    <TableHead scope="col">编号</TableHead>
+                    <TableHead scope="col">名称</TableHead>
                     <TableHead scope="col">状态</TableHead>
-                    <TableHead scope="col">当前占用情况</TableHead>
+                    <TableHead scope="col">占用</TableHead>
                     <TableHead scope="col">操作</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -139,8 +135,6 @@ export function LabsPage() {
                         </button>
                       </TableCell>
                       <TableCell>{room.room_name}</TableCell>
-                      <TableCell>{room.building} {room.floor_no}</TableCell>
-                      <TableCell>{room.capacity} 人</TableCell>
                       <TableCell><StatusBadge label={room.status} /></TableCell>
                       <TableCell className="max-w-48 truncate" title={room.occupancy_info}>{room.occupancy_info}</TableCell>
                       <TableCell className="space-x-2">
@@ -160,8 +154,8 @@ export function LabsPage() {
               className="w-[280px] rounded-xl border bg-card text-foreground md:w-[320px]"
               renderButton={(toggle) => (
                 <div className="flex w-full items-center justify-between gap-2 pr-3">
-                  <p className="text-sm font-medium">{selected ? selected.room_name : "实训室详情"}</p>
-                  <TextureButton type="button" variant="secondary" size="sm" onClick={toggle}>
+                  <p className="min-w-0 truncate text-sm font-medium">{selected ? selected.room_name : "实训室详情"}</p>
+                  <TextureButton type="button" variant="secondary" size="sm" className="shrink-0 whitespace-nowrap" onClick={toggle}>
                     {panelOpen ? "收起" : "展开"}
                   </TextureButton>
                 </div>
@@ -170,11 +164,8 @@ export function LabsPage() {
               {selected ? (
                 <div className="space-y-2 px-4 pb-4 text-sm">
                   <p>编号：{selected.room_code}</p>
-                  <p>位置：{selected.building} {selected.floor_no}</p>
-                  <p>容量：{selected.capacity} 人</p>
                   <p>状态：{selected.status}</p>
                   <p>占用：{selected.occupancy_info}</p>
-                  <p>备注：{selected.remark || "无"}</p>
                   {canWrite ? (
                     <TextureButton type="button" variant="destructive" size="sm" onClick={() => {
                       if (!confirm("确认删除该实训室？")) return
@@ -189,7 +180,7 @@ export function LabsPage() {
               )}
             </SidePanel>
           </div>
-          <Pager total={filtered.length} page={page} pageSize={10} onPage={setPage} />
+          <Pager total={filtered.length} page={page} pageSize={6} onPage={setPage} />
         </HaloTabsContent>
         <HaloTabsContent value="occupy">
           <ul className="grid gap-3 md:grid-cols-2">

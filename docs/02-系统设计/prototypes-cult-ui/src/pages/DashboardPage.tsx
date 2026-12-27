@@ -11,11 +11,10 @@ import {
   TextureCardTitle,
 } from "@/components/ui/texture-card"
 import { formatDateTime } from "@/lib/format"
-import { dictName, isOverdue, overdueDays, useStore } from "@/store"
+import { isOverdue, overdueDays, useStore } from "@/store"
 
 export function DashboardPage() {
-  const store = useStore()
-  const { session, rooms, equipment, borrows, consumables, users, logs } = store
+  const { session, rooms, equipment, borrows, consumables, users, logs } = useStore()
   const role = session?.role
   const pending = borrows.filter((b) => b.borrow_status === "借用中")
   const overdue = pending.filter((b) => isOverdue(b))
@@ -52,12 +51,12 @@ export function DashboardPage() {
           ]
 
   const chartData = [
-    { date: "2026-07-01", label: "borrow", value: 28 },
-    { date: "2026-08-01", label: "borrow", value: 35 },
-    { date: "2026-09-01", label: "borrow", value: 41 },
-    { date: "2026-10-01", label: "borrow", value: 38 },
-    { date: "2026-11-01", label: "borrow", value: 44 },
-    { date: "2026-12-01", label: "borrow", value: pending.length + 20 },
+    { date: "2026-07-01", label: "借用", value: 4 },
+    { date: "2026-08-01", label: "借用", value: 6 },
+    { date: "2026-09-01", label: "借用", value: 5 },
+    { date: "2026-10-01", label: "借用", value: 7 },
+    { date: "2026-11-01", label: "借用", value: 8 },
+    { date: "2026-12-01", label: "借用", value: pending.length },
   ]
 
   return (
@@ -66,9 +65,7 @@ export function DashboardPage() {
         <h1 id="main-heading" tabIndex={-1} className="text-2xl font-semibold tracking-tight">
           首页数据看板
         </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          集中展示本角色可见的关键指标。数据截至 2026-12-25 10:30。
-        </p>
+        <p className="mt-1 text-sm text-muted-foreground">查看当前角色可见的关键指标。</p>
       </div>
 
       <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4" aria-label="关键指标">
@@ -148,9 +145,6 @@ export function DashboardPage() {
                     </div>
                   )
                 })}
-                <p className="text-xs text-muted-foreground">
-                  超期 = 借用中 且 due_time &lt; 当前时间，查询时实时计算。
-                </p>
                 <Link className="text-sm underline" to="/borrows">
                   查看全部
                 </Link>
@@ -205,9 +199,6 @@ export function DashboardPage() {
         </TextureCard>
       )}
 
-      <p className="sr-only">
-        设备类别示例：{dictName(store.dicts, "equipment_category", "computer")}
-      </p>
     </div>
   )
 }

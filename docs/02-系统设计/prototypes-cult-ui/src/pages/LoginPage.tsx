@@ -56,13 +56,13 @@ export function LoginPage() {
             </div>
             <TextureCardTitle className="pl-0 text-2xl">欢迎登录</TextureCardTitle>
             <TextureCardDescription className="pl-0">
-              实训室综合管理系统 · 25 本科计科 1 班 · 625 小组
+              实训室综合管理系统
             </TextureCardDescription>
           </TextureCardHeader>
           <TextureSeparator />
           <TextureCardContent className="space-y-4">
             <p className="text-sm text-muted-foreground">
-              这是界面原型演示。请选择一种角色进入系统，无需账号密码，也不会收集或保存任何口令。
+              请选择角色进入。本页仅作界面演示，不收集密码。
             </p>
             <fieldset className="grid gap-3">
               <legend className="mb-1 text-sm font-medium">选择角色进入</legend>
@@ -87,7 +87,7 @@ export function LoginPage() {
           </TextureCardContent>
           <TextureSeparator />
           <TextureCardFooter className="justify-center text-xs text-muted-foreground">
-            © 2026 25 本科计科 1 班 · 625 小组 · 软件开发综合实训
+            界面原型
           </TextureCardFooter>
         </TextureCardStyled>
       </div>

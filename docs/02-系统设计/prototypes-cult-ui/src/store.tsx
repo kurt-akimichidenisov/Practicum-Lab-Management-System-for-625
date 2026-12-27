@@ -20,6 +20,7 @@ import {
   rooms as roomSeed,
   statusLogsSeed,
   stockRecordsSeed,
+  userLabel,
   users as userSeed,
 } from "@/data/mock"
 import type {
@@ -143,7 +144,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
     setLogs((prev) => [
       {
         id: nextId(prev),
-        operator_name: session?.real_name ?? "系统",
+        operator_name: session ? ROLE_LABEL[session.role] : "系统",
         module_name,
         oper_type,
         oper_content,
@@ -152,7 +153,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
       },
       ...prev,
     ])
-  }, [session?.real_name])
+  }, [session?.role])
 
   const value = useMemo<Store>(() => ({
     session,
@@ -226,7 +227,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
           before_status: current.status,
           after_status: status,
           change_reason: reason.trim(),
-          operator_name: session?.real_name ?? "张明",
+          operator_name: session ? ROLE_LABEL[session.role] : "实训室管理员",
           change_time: stamp(),
         },
         ...prev,
@@ -293,7 +294,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
         ...item,
         id: nextId(inventories),
         inventory_no: `INV-202612-${String(nextId(inventories)).padStart(3, "0")}`,
-        inspector_name: session?.real_name ?? "张明",
+        inspector_name: session ? userLabel(session.id) : "用户 02",
       }
       setInventories((prev) => [rec, ...prev])
       pushLog("固定资产", "盘点", `${rec.inventory_no} ${rec.inventory_result}`)
@@ -331,7 +332,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
         unit_price: unitPrice,
         total_amount: Number((quantity * unitPrice).toFixed(2)),
         recipient_id: type === "领用出库" ? recipientId : null,
-        operator_name: session?.real_name ?? "张明",
+        operator_name: session ? ROLE_LABEL[session.role] : "实训室管理员",
         record_time: stamp(),
         remark,
       }
@@ -340,13 +341,16 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
       return null
     },
     saveUser: (item) => {
-      if (!item.username || !item.real_name) return "请填写账号和姓名。"
+      if (!item.username) return "请填写账号。"
       if (users.some((u) => u.username === item.username && u.id !== item.id)) return "登录账号已存在。"
       if (item.id) {
         setUsers((prev) => prev.map((u) => (u.id === item.id ? { ...u, ...item, id: item.id } : u)))
         pushLog("系统设置", "修改", `修改用户 ${item.username}`)
       } else {
-        setUsers((prev) => [...prev, { ...item, id: nextId(prev) }])
+        setUsers((prev) => {
+          const id = nextId(prev)
+          return [...prev, { ...item, id, real_name: item.real_name || userLabel(id) }]
+        })
         pushLog("系统设置", "新增", `新增用户 ${item.username}`)
       }
       return null

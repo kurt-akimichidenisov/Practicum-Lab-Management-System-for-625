@@ -12,7 +12,6 @@ import { showPolishedToast } from "@/components/ui/halo-toast"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { TextureButton } from "@/components/ui/texture-button"
 import type { FixedAsset, InventoryResult } from "@/data/types"
-import { formatMoney } from "@/lib/format"
 import { depreciationHint, dictName, useStore } from "@/store"
 
 export function AssetsPage() {
@@ -26,7 +25,7 @@ export function AssetsPage() {
     asset_name: "",
     asset_category: "computer",
     purchase_date: "2026-12-01",
-    department: "实训中心",
+    department: "部门 A",
     original_value: 1000,
     useful_life_years: 5,
     room_id: rooms[0]?.id ?? null,
@@ -60,8 +59,8 @@ export function AssetsPage() {
     return labels.map((label) => ({ label, count: inventories.filter((i) => i.inventory_result === label).length }))
   }, [inventories])
 
-  const assetRows = paginate(assets, page, 10)
-  const invRows = paginate(inventories, invPage, 10)
+  const assetRows = paginate(assets, page, 6)
+  const invRows = paginate(inventories, invPage, 6)
 
   const cards = (
     <div className="space-y-4">
@@ -95,14 +94,9 @@ export function AssetsPage() {
           <caption className="sr-only">固定资产卡片</caption>
           <TableHeader>
             <TableRow>
-              <TableHead scope="col">资产编号</TableHead>
-              <TableHead scope="col">资产名称</TableHead>
-              <TableHead scope="col">资产类别</TableHead>
-              <TableHead scope="col">购置日期</TableHead>
-              <TableHead scope="col">购置年份</TableHead>
-              <TableHead scope="col">使用部门</TableHead>
-              <TableHead scope="col">原值（元）</TableHead>
-              <TableHead scope="col">使用年限</TableHead>
+              <TableHead scope="col">编号</TableHead>
+              <TableHead scope="col">名称</TableHead>
+              <TableHead scope="col">类别</TableHead>
               <TableHead scope="col">折旧提示</TableHead>
             </TableRow>
           </TableHeader>
@@ -112,19 +106,13 @@ export function AssetsPage() {
                 <TableCell>{asset.asset_code}</TableCell>
                 <TableCell>{asset.asset_name}</TableCell>
                 <TableCell>{dictName(dicts, "asset_category", asset.asset_category)}</TableCell>
-                <TableCell>{asset.purchase_date}</TableCell>
-                <TableCell>{asset.purchase_date.slice(0, 4)}</TableCell>
-                <TableCell>{asset.department}</TableCell>
-                <TableCell>{formatMoney(asset.original_value)}</TableCell>
-                <TableCell>{asset.useful_life_years} 年</TableCell>
                 <TableCell><StatusBadge label={depreciationHint(asset)} alert={depreciationHint(asset) === "已满年限"} /></TableCell>
               </TableRow>
             ))}
           </TableBody>
         </Table>
       </div>
-      <p className="text-xs text-muted-foreground">折旧提示按 purchase_date + useful_life_years 与当前日期实时计算，不落库。</p>
-      <Pager total={assets.length} page={page} pageSize={10} onPage={setPage} />
+      <Pager total={assets.length} page={page} pageSize={6} onPage={setPage} />
     </div>
   )
 
@@ -152,12 +140,10 @@ export function AssetsPage() {
           <caption className="sr-only">定期盘点记录</caption>
           <TableHeader>
             <TableRow>
-              <TableHead scope="col">盘点单号</TableHead>
-              <TableHead scope="col">资产名称</TableHead>
-              <TableHead scope="col">盘点日期</TableHead>
-              <TableHead scope="col">盘点结果</TableHead>
+              <TableHead scope="col">单号</TableHead>
+              <TableHead scope="col">资产</TableHead>
+              <TableHead scope="col">结果</TableHead>
               <TableHead scope="col">盘点人</TableHead>
-              <TableHead scope="col">差异说明</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -165,16 +151,14 @@ export function AssetsPage() {
               <TableRow key={item.id}>
                 <TableCell>{item.inventory_no}</TableCell>
                 <TableCell>{assets.find((a) => a.id === item.asset_id)?.asset_name}</TableCell>
-                <TableCell>{item.inventory_date}</TableCell>
                 <TableCell><StatusBadge label={item.inventory_result} alert={item.inventory_result === "盘亏" || item.inventory_result === "损毁"} /></TableCell>
                 <TableCell>{item.inspector_name}</TableCell>
-                <TableCell>{item.remark || "—"}</TableCell>
               </TableRow>
             ))}
           </TableBody>
         </Table>
       </div>
-      <Pager total={inventories.length} page={invPage} pageSize={10} onPage={setInvPage} />
+      <Pager total={inventories.length} page={invPage} pageSize={6} onPage={setInvPage} />
     </div>
   )
 
@@ -182,7 +166,7 @@ export function AssetsPage() {
     <div className="space-y-5">
       <div>
         <h1 id="main-heading" tabIndex={-1} className="text-2xl font-semibold">固定资产与盘点管理</h1>
-        <p className="mt-1 text-sm text-muted-foreground">维护固定资产卡片与统计，使用同一页 Tab 切换定期盘点记录。</p>
+        <p className="mt-1 text-sm text-muted-foreground">资产卡片与盘点记录在同一页切换。</p>
       </div>
       <DirectionAwareTabs
         rounded="rounded-full"

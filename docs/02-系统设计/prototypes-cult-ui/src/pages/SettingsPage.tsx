@@ -39,7 +39,7 @@ export function SettingsPage() {
     <div className="space-y-5">
       <div>
         <h1 id="main-heading" tabIndex={-1} className="text-2xl font-semibold">系统设置</h1>
-        <p className="mt-1 text-sm text-muted-foreground">用户与角色管理、数据字典维护与操作日志查询。用户账号仅支持停用 / 启用，不做物理删除。</p>
+        <p className="mt-1 text-sm text-muted-foreground">管理账号、角色、字典和日志。</p>
       </div>
       <HaloTabs defaultValue="users">
         <HaloTabsList variant="pill">
@@ -66,7 +66,7 @@ export function SettingsPage() {
               </div>
               <div className="min-w-52 flex-1">
                 <label className="mb-1 block text-sm" htmlFor="user-q">关键词</label>
-                <HaloSearchInput id="user-q" value={keyword} placeholder="账号 / 姓名" onChange={(e) => setKeyword(e.target.value)} onClear={() => setKeyword("")} />
+                <HaloSearchInput id="user-q" value={keyword} placeholder="账号" onChange={(e) => setKeyword(e.target.value)} onClear={() => setKeyword("")} />
               </div>
               <TextureButton type="button" size="sm" onClick={() => setEditing({ username: "", real_name: "", phone: "", department: "", status: 1, role: "TEACHER" })}>新增用户</TextureButton>
             </form>
@@ -76,11 +76,9 @@ export function SettingsPage() {
               <caption className="sr-only">用户管理</caption>
               <TableHeader>
                 <TableRow>
-                  <TableHead scope="col">登录账号</TableHead>
-                  <TableHead scope="col">姓名</TableHead>
-                  <TableHead scope="col">所属部门</TableHead>
+                  <TableHead scope="col">账号</TableHead>
                   <TableHead scope="col">角色</TableHead>
-                  <TableHead scope="col">账号状态</TableHead>
+                  <TableHead scope="col">状态</TableHead>
                   <TableHead scope="col">操作</TableHead>
                 </TableRow>
               </TableHeader>
@@ -88,8 +86,6 @@ export function SettingsPage() {
                 {filtered.map((user) => (
                   <TableRow key={user.id}>
                     <TableCell>{user.username}</TableCell>
-                    <TableCell>{user.real_name}</TableCell>
-                    <TableCell>{user.department}</TableCell>
                     <TableCell>{ROLE_LABEL[user.role]}</TableCell>
                     <TableCell>
                       <div className="flex items-center gap-2">
@@ -99,7 +95,7 @@ export function SettingsPage() {
                             const err = toggleUser(user.id)
                             if (err) showPolishedToast({ title: "无法切换", description: err, rimVariant: "destructive" })
                           }}
-                          aria-label={`${user.real_name}账号${user.status === 1 ? "启用" : "停用"}`}
+                          aria-label={`${user.username}${user.status === 1 ? "启用" : "停用"}`}
                         />
                         <StatusBadge label={user.status === 1 ? "启用" : "停用账号"} />
                       </div>
@@ -118,11 +114,7 @@ export function SettingsPage() {
           {roles.map((item) => (
             <div key={item.id} className="rounded-xl border bg-card p-4">
               <p className="font-medium">{item.role_name}</p>
-              <p className="text-xs text-muted-foreground">{item.role_code}</p>
               <p className="mt-2 text-sm">{item.remark}</p>
-              <ul className="mt-3 space-y-1 text-sm">
-                {item.permission_scope.map((code) => <li key={code}>{code}</li>)}
-              </ul>
               <TextureButton className="mt-3" type="button" size="sm" variant="secondary" onClick={() => {
                 saveRolePermissions(item.id, item.permission_scope)
                 showPolishedToast({ title: "权限已保存", description: item.role_name })
@@ -165,9 +157,7 @@ export function SettingsPage() {
               <TableHeader>
                 <TableRow>
                   <TableHead scope="col">时间</TableHead>
-                  <TableHead scope="col">操作人</TableHead>
-                  <TableHead scope="col">模块</TableHead>
-                  <TableHead scope="col">类型</TableHead>
+                  <TableHead scope="col">角色</TableHead>
                   <TableHead scope="col">内容</TableHead>
                   <TableHead scope="col">结果</TableHead>
                 </TableRow>
@@ -177,8 +167,6 @@ export function SettingsPage() {
                   <TableRow key={log.id}>
                     <TableCell>{log.oper_time}</TableCell>
                     <TableCell>{log.operator_name}</TableCell>
-                    <TableCell>{log.module_name}</TableCell>
-                    <TableCell>{log.oper_type}</TableCell>
                     <TableCell>{log.oper_content}</TableCell>
                     <TableCell><StatusBadge label={log.oper_result} alert={log.oper_result === "失败"} /></TableCell>
                   </TableRow>
@@ -206,14 +194,6 @@ export function SettingsPage() {
             <HaloField>
               <HaloFieldLabel htmlFor="username">登录账号 *</HaloFieldLabel>
               <HaloFieldContent><HaloInput id="username" required value={editing.username} onChange={(e) => setEditing({ ...editing, username: e.target.value })} /></HaloFieldContent>
-            </HaloField>
-            <HaloField>
-              <HaloFieldLabel htmlFor="real_name">姓名 *</HaloFieldLabel>
-              <HaloFieldContent><HaloInput id="real_name" required value={editing.real_name} onChange={(e) => setEditing({ ...editing, real_name: e.target.value })} /></HaloFieldContent>
-            </HaloField>
-            <HaloField>
-              <HaloFieldLabel htmlFor="department">所属部门</HaloFieldLabel>
-              <HaloFieldContent><HaloInput id="department" value={editing.department} onChange={(e) => setEditing({ ...editing, department: e.target.value })} /></HaloFieldContent>
             </HaloField>
             <HaloField>
               <HaloFieldLabel htmlFor="user-role-edit">角色</HaloFieldLabel>

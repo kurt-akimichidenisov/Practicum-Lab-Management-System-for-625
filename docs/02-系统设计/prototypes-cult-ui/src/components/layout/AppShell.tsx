@@ -74,7 +74,7 @@ export function AppShell() {
           </div>
           <div>
             <p className="text-sm font-semibold">实训室综合管理系统</p>
-            <p className="text-xs text-muted-foreground">625 小组 · Cult UI 原型</p>
+            <p className="text-xs text-muted-foreground">界面原型</p>
           </div>
         </div>
         <nav aria-label="功能菜单" className="px-3 pb-4">
@@ -103,9 +103,8 @@ export function AppShell() {
           </ul>
         </nav>
         <div className="mx-3 mb-4 rounded-xl border bg-card p-3 text-xs text-muted-foreground">
-          <p>当前学期</p>
-          <p className="mt-1 font-medium text-foreground">2026-2027 学年第一学期</p>
-          <p className="mt-1">25 本科计科 1 班 · 625 小组</p>
+          <p>当前角色</p>
+          <p className="mt-1 font-medium text-foreground">{session ? ROLE_LABEL[session.role] : ""}</p>
         </div>
       </aside>
       <div className="flex min-w-0 flex-col">
@@ -145,10 +144,7 @@ export function AppShell() {
             ) : null}
           </search>
           <div className="flex items-center gap-2">
-            <div className="min-w-24 text-right text-sm whitespace-nowrap">
-              <p className="font-medium">{session?.real_name}</p>
-              <p className="text-xs text-muted-foreground">{session ? ROLE_LABEL[session.role] : ""}</p>
-            </div>
+            <p className="text-sm font-medium whitespace-nowrap">{session ? ROLE_LABEL[session.role] : ""}</p>
             <TextureButton
               type="button"
               variant="secondary"

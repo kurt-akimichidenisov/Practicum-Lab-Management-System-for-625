@@ -12,6 +12,7 @@ import { showPolishedToast } from "@/components/ui/halo-toast"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { TextureButton } from "@/components/ui/texture-button"
 import { formatDateTime } from "@/lib/format"
+import { userLabel } from "@/data/mock"
 import { isOverdue, overdueDays, useStore } from "@/store"
 
 export function BorrowsPage() {
@@ -38,16 +39,14 @@ export function BorrowsPage() {
   }, [borrows, session, tab, keyword, equipment])
 
   const overdueCount = visible.filter((b) => isOverdue(b)).length
-  const rows = paginate(visible, page, 10)
+  const rows = paginate(visible, page, 6)
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 id="main-heading" tabIndex={-1} className="text-2xl font-semibold">设备借用与归还</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            登记设备借用与归还。超期由借用中且 due_time 早于当前时间实时判断，不另存状态。
-          </p>
+          <p className="mt-1 text-sm text-muted-foreground">登记借用与归还，超期记录会单独标出。</p>
         </div>
         <TextureButton type="button" onClick={() => setOpen(true)}>登记借用</TextureButton>
       </div>
@@ -74,19 +73,17 @@ export function BorrowsPage() {
               <caption className="sr-only">设备借用归还记录</caption>
               <TableHeader>
                 <TableRow>
-                  <TableHead scope="col">借用单号</TableHead>
-                  <TableHead scope="col">设备名称</TableHead>
+                  <TableHead scope="col">单号</TableHead>
+                  <TableHead scope="col">设备</TableHead>
                   <TableHead scope="col">借用人</TableHead>
-                  <TableHead scope="col">借出时间</TableHead>
                   <TableHead scope="col">应还时间</TableHead>
-                  <TableHead scope="col">借用状态</TableHead>
+                  <TableHead scope="col">状态</TableHead>
                   <TableHead scope="col">操作</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {rows.map((item) => {
                   const eq = equipment.find((e) => e.id === item.equipment_id)
-                  const user = users.find((u) => u.id === item.borrower_id)
                   const overdue = isOverdue(item)
                   return (
                     <TableRow key={item.id}>
@@ -95,8 +92,7 @@ export function BorrowsPage() {
                         <div>{eq?.equipment_name}</div>
                         <div className="text-xs text-muted-foreground">{eq?.equipment_code}</div>
                       </TableCell>
-                      <TableCell>{user?.real_name}</TableCell>
-                      <TableCell>{formatDateTime(item.borrow_time)}</TableCell>
+                      <TableCell>{userLabel(item.borrower_id)}</TableCell>
                       <TableCell className={overdue ? "text-destructive" : undefined}>{formatDateTime(item.due_time)}</TableCell>
                       <TableCell className="flex flex-wrap gap-1">
                         <StatusBadge label={item.borrow_status} />
@@ -117,7 +113,7 @@ export function BorrowsPage() {
               </TableBody>
             </Table>
           </div>
-          <Pager total={visible.length} page={page} pageSize={10} onPage={setPage} />
+          <Pager total={visible.length} page={page} pageSize={6} onPage={setPage} />
         </HaloTabsContent>
       </HaloTabs>
 
@@ -150,7 +146,7 @@ export function BorrowsPage() {
               <HaloFieldContent>
                 <NativeSelect id="borrower" name="borrowerId" required value={borrowerId} onChange={(e) => setBorrowerId(e.target.value)}>
                   {users.filter((u) => u.status === 1).map((u) => (
-                    <option key={u.id} value={u.id}>{u.real_name}</option>
+                    <option key={u.id} value={u.id}>{userLabel(u.id)}</option>
                   ))}
                 </NativeSelect>
               </HaloFieldContent>
