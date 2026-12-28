@@ -25,6 +25,7 @@ application-local.properties
 # Node / Frontend
 node_modules/
 dist/
+.env
 .env.local
 .env.*.local
 npm-debug.log*
@@ -38,3 +39,8 @@ desktop.ini
 ~$*.docx
 ~$*.xlsx
 ~$*.pptx
+
+# Backup and draw.io temp files
+*.bak
+*.dtmp
+.$*

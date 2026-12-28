@@ -798,7 +798,7 @@
           <mxGeometry x="292" width="128" height="40" as="geometry"><mxRectangle width="128" height="40" as="alternateBounds"/></mxGeometry>
         </mxCell>
         <mxCell id="t_sys_user" value="sys_user（用户表）" style="shape=table;startSize=40;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fillColor=#5B21B6;fontColor=#FFFFFF;strokeColor=#5B21B6;fontFamily=Microsoft YaHei;fontSize=14;" vertex="1" parent="1">
-          <mxGeometry x="900" y="1320" width="420" height="400" as="geometry"/>
+          <mxGeometry x="900" y="1320" width="420" height="440" as="geometry"/>
         </mxCell>
         <mxCell id="t_sys_user_r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="t_sys_user">
           <mxGeometry y="40" width="420" height="40" as="geometry"/>
@@ -890,10 +890,10 @@
         <mxCell id="t_sys_user_r7_k" value="" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;overflow=hidden;fillColor=#F5F3FF;strokeColor=#C4B5FD;align=center;spacingLeft=0;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#111827;fontStyle=0;top=0;left=0;bottom=1;right=0;" vertex="1" parent="t_sys_user_r7">
           <mxGeometry x="0" width="72" height="40" as="geometry"><mxRectangle width="72" height="40" as="alternateBounds"/></mxGeometry>
         </mxCell>
-        <mxCell id="t_sys_user_r7_n" value="created_at" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;overflow=hidden;fillColor=#F5F3FF;strokeColor=#C4B5FD;align=left;spacingLeft=8;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#111827;fontStyle=0;top=0;left=0;bottom=1;right=0;" vertex="1" parent="t_sys_user_r7">
+        <mxCell id="t_sys_user_r7_n" value="token_version" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;overflow=hidden;fillColor=#F5F3FF;strokeColor=#C4B5FD;align=left;spacingLeft=8;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#111827;fontStyle=0;top=0;left=0;bottom=1;right=0;" vertex="1" parent="t_sys_user_r7">
           <mxGeometry x="72" width="220" height="40" as="geometry"><mxRectangle width="220" height="40" as="alternateBounds"/></mxGeometry>
         </mxCell>
-        <mxCell id="t_sys_user_r7_t" value="DATETIME" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;overflow=hidden;fillColor=#F5F3FF;strokeColor=#C4B5FD;align=left;spacingLeft=6;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#1F2937;fontStyle=0;top=0;left=0;bottom=1;right=0;" vertex="1" parent="t_sys_user_r7">
+        <mxCell id="t_sys_user_r7_t" value="INT" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;overflow=hidden;fillColor=#F5F3FF;strokeColor=#C4B5FD;align=left;spacingLeft=6;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#1F2937;fontStyle=0;top=0;left=0;bottom=1;right=0;" vertex="1" parent="t_sys_user_r7">
           <mxGeometry x="292" width="128" height="40" as="geometry"><mxRectangle width="128" height="40" as="alternateBounds"/></mxGeometry>
         </mxCell>
         <mxCell id="t_sys_user_r8" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="t_sys_user">
@@ -902,14 +902,26 @@
         <mxCell id="t_sys_user_r8_k" value="" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;overflow=hidden;fillColor=#F5F3FF;strokeColor=#C4B5FD;align=center;spacingLeft=0;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#111827;fontStyle=0;top=0;left=0;bottom=1;right=0;" vertex="1" parent="t_sys_user_r8">
           <mxGeometry x="0" width="72" height="40" as="geometry"><mxRectangle width="72" height="40" as="alternateBounds"/></mxGeometry>
         </mxCell>
-        <mxCell id="t_sys_user_r8_n" value="updated_at" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;overflow=hidden;fillColor=#F5F3FF;strokeColor=#C4B5FD;align=left;spacingLeft=8;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#111827;fontStyle=0;top=0;left=0;bottom=1;right=0;" vertex="1" parent="t_sys_user_r8">
+        <mxCell id="t_sys_user_r8_n" value="created_at" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;overflow=hidden;fillColor=#F5F3FF;strokeColor=#C4B5FD;align=left;spacingLeft=8;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#111827;fontStyle=0;top=0;left=0;bottom=1;right=0;" vertex="1" parent="t_sys_user_r8">
           <mxGeometry x="72" width="220" height="40" as="geometry"><mxRectangle width="220" height="40" as="alternateBounds"/></mxGeometry>
         </mxCell>
         <mxCell id="t_sys_user_r8_t" value="DATETIME" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;overflow=hidden;fillColor=#F5F3FF;strokeColor=#C4B5FD;align=left;spacingLeft=6;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#1F2937;fontStyle=0;top=0;left=0;bottom=1;right=0;" vertex="1" parent="t_sys_user_r8">
           <mxGeometry x="292" width="128" height="40" as="geometry"><mxRectangle width="128" height="40" as="alternateBounds"/></mxGeometry>
         </mxCell>
+        <mxCell id="t_sys_user_r9" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="t_sys_user">
+          <mxGeometry y="400" width="420" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="t_sys_user_r9_k" value="" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;overflow=hidden;fillColor=#F5F3FF;strokeColor=#C4B5FD;align=center;spacingLeft=0;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#111827;fontStyle=0;top=0;left=0;bottom=1;right=0;" vertex="1" parent="t_sys_user_r9">
+          <mxGeometry x="0" width="72" height="40" as="geometry"><mxRectangle width="72" height="40" as="alternateBounds"/></mxGeometry>
+        </mxCell>
+        <mxCell id="t_sys_user_r9_n" value="updated_at" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;overflow=hidden;fillColor=#F5F3FF;strokeColor=#C4B5FD;align=left;spacingLeft=8;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#111827;fontStyle=0;top=0;left=0;bottom=1;right=0;" vertex="1" parent="t_sys_user_r9">
+          <mxGeometry x="72" width="220" height="40" as="geometry"><mxRectangle width="220" height="40" as="alternateBounds"/></mxGeometry>
+        </mxCell>
+        <mxCell id="t_sys_user_r9_t" value="DATETIME" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;overflow=hidden;fillColor=#F5F3FF;strokeColor=#C4B5FD;align=left;spacingLeft=6;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#1F2937;fontStyle=0;top=0;left=0;bottom=1;right=0;" vertex="1" parent="t_sys_user_r9">
+          <mxGeometry x="292" width="128" height="40" as="geometry"><mxRectangle width="128" height="40" as="alternateBounds"/></mxGeometry>
+        </mxCell>
         <mxCell id="t_sys_oper_log" value="sys_oper_log（操作日志表）" style="shape=table;startSize=40;container=1;collapsible=0;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;fillColor=#5B21B6;fontColor=#FFFFFF;strokeColor=#5B21B6;fontFamily=Microsoft YaHei;fontSize=14;" vertex="1" parent="1">
-          <mxGeometry x="900" y="1820" width="420" height="400" as="geometry"/>
+          <mxGeometry x="900" y="1860" width="420" height="400" as="geometry"/>
         </mxCell>
         <mxCell id="t_sys_oper_log_r0" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="t_sys_oper_log">
           <mxGeometry y="40" width="420" height="40" as="geometry"/>
@@ -1640,7 +1652,7 @@
         <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.925;entryDx=0;entryDy=0;entryPerimeter=0;endArrow=none;startArrow=none;strokeWidth=2;strokeColor=#6D28D9;fontFamily=Microsoft YaHei;fontSize=14;" edge="1" parent="1" source="t_sys_oper_log_r1" target="t_sys_user_r0">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="840" y="1920"/>
+              <mxPoint x="840" y="1960"/>
               <mxPoint x="840" y="1397"/>
             </Array>
           </mxGeometry>
@@ -1739,7 +1751,7 @@
           <mxGeometry x="870" y="1357" width="22" height="20" as="geometry"/>
         </mxCell>
         <mxCell id="lbN8" value="N" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#111827;strokeColor=none;fillColor=#FFFFFF;" vertex="1" parent="1">
-          <mxGeometry x="870" y="1897" width="22" height="20" as="geometry"/>
+          <mxGeometry x="870" y="1937" width="22" height="20" as="geometry"/>
         </mxCell>
         <mxCell id="lbN9" value="N" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#111827;strokeColor=none;fillColor=#FFFFFF;" vertex="1" parent="1">
           <mxGeometry x="628" y="1457" width="22" height="20" as="geometry"/>
