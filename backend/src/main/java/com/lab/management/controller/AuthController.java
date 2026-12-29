@@ -7,6 +7,8 @@ import com.lab.management.dto.LoginRequest;
 import com.lab.management.dto.LoginResponse;
 import com.lab.management.dto.UserInfoResponse;
 import com.lab.management.security.LoginUser;
+import com.lab.management.security.PublicApi;
+import com.lab.management.security.RequireRole;
 import com.lab.management.security.UserContext;
 import com.lab.management.service.AuthService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -27,12 +29,14 @@ public class AuthController {
         this.authService = authService;
     }
 
+    @PublicApi
     @PostMapping("/login")
     public Result<LoginResponse> login(@Valid @RequestBody LoginRequest request,
                                        HttpServletRequest httpRequest) {
         return Result.ok(authService.login(request, IpUtil.getClientIp(httpRequest)));
     }
 
+    @RequireRole({"SYS_ADMIN", "LAB_ADMIN", "TEACHER"})
     @PostMapping("/logout")
     public Result<Void> logout(HttpServletRequest httpRequest) {
         LoginUser current = requireLogin();
@@ -40,6 +44,7 @@ public class AuthController {
         return Result.ok();
     }
 
+    @RequireRole({"SYS_ADMIN", "LAB_ADMIN", "TEACHER"})
     @GetMapping("/me")
     public Result<UserInfoResponse> me() {
         LoginUser current = requireLogin();

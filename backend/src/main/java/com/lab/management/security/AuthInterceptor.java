@@ -8,6 +8,8 @@ import com.lab.management.service.AuthService;
 import io.jsonwebtoken.Claims;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.core.annotation.AnnotatedElementUtils;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
@@ -15,11 +17,14 @@ import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.HandlerInterceptor;
 
 import java.io.IOException;
+import java.lang.annotation.Annotation;
 import java.util.Objects;
 import java.util.Set;
 
 @Component
 public class AuthInterceptor implements HandlerInterceptor {
+
+    private static final Logger log = LoggerFactory.getLogger(AuthInterceptor.class);
 
     private final JwtUtil jwtUtil;
     private final SysUserMapper sysUserMapper;
@@ -42,15 +47,19 @@ public class AuthInterceptor implements HandlerInterceptor {
         if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
             return true;
         }
+
         String path = request.getRequestURI();
         String contextPath = request.getContextPath();
         if (StringUtils.hasText(contextPath) && path.startsWith(contextPath)) {
             path = path.substring(contextPath.length());
         }
-        if ("POST".equalsIgnoreCase(request.getMethod()) && "/api/auth/login".equals(path)) {
-            return true;
+
+        if (!(handler instanceof HandlerMethod handlerMethod)) {
+            log.warn("接口未配置访问权限，path={}, method={}", path, request.getMethod());
+            return writeError(response, Result.CODE_FORBIDDEN, "接口未配置访问权限");
         }
-        if ("GET".equalsIgnoreCase(request.getMethod()) && "/api/health".equals(path)) {
+
+        if (findAnnotation(handlerMethod, PublicApi.class) != null) {
             return true;
         }
 
@@ -79,8 +88,14 @@ public class AuthInterceptor implements HandlerInterceptor {
             return writeError(response, Result.CODE_UNAUTHORIZED, "未登录或登录已失效");
         }
 
+        RequireRole requireRole = findAnnotation(handlerMethod, RequireRole.class);
+        if (requireRole == null || requireRole.value().length == 0) {
+            log.warn("接口未配置访问权限，path={}, method={}", path, request.getMethod());
+            return writeError(response, Result.CODE_FORBIDDEN, "接口未配置访问权限");
+        }
+
         Set<String> roles = authService.listRoleCodes(userId);
-        if (!hasRequiredRole(handler, roles)) {
+        if (!hasAnyRole(requireRole, roles)) {
             return writeError(response, Result.CODE_FORBIDDEN, "无权限访问");
         }
 
@@ -106,17 +121,15 @@ public class AuthInterceptor implements HandlerInterceptor {
         return value;
     }
 
-    private boolean hasRequiredRole(Object handler, Set<String> roles) {
-        if (!(handler instanceof HandlerMethod handlerMethod)) {
-            return true;
+    private <A extends Annotation> A findAnnotation(HandlerMethod handlerMethod, Class<A> annotationType) {
+        A annotation = AnnotatedElementUtils.findMergedAnnotation(handlerMethod.getMethod(), annotationType);
+        if (annotation == null) {
+            annotation = AnnotatedElementUtils.findMergedAnnotation(handlerMethod.getBeanType(), annotationType);
         }
-        RequireRole requireRole = handlerMethod.getMethodAnnotation(RequireRole.class);
-        if (requireRole == null) {
-            requireRole = AnnotatedElementUtils.findMergedAnnotation(handlerMethod.getBeanType(), RequireRole.class);
-        }
-        if (requireRole == null || requireRole.value().length == 0) {
-            return true;
-        }
+        return annotation;
+    }
+
+    private boolean hasAnyRole(RequireRole requireRole, Set<String> roles) {
         for (String role : requireRole.value()) {
             if (roles.contains(role)) {
                 return true;

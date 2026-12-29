@@ -1,6 +1,7 @@
 package com.lab.management.controller;
 
 import com.lab.management.common.Result;
+import com.lab.management.security.PublicApi;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataAccessException;
@@ -24,6 +25,7 @@ public class HealthController {
         this.jdbcTemplate = jdbcTemplate;
     }
 
+    @PublicApi
     @GetMapping("/health")
     public Result<Map<String, Object>> health() {
         Map<String, Object> data = new LinkedHashMap<>();

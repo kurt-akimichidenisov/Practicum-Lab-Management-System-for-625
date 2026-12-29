@@ -9,13 +9,7 @@ public final class IpUtil {
     }
 
     public static String getClientIp(HttpServletRequest request) {
-        String forwarded = request.getHeader("X-Forwarded-For");
-        String ip;
-        if (StringUtils.hasText(forwarded)) {
-            ip = forwarded.split(",")[0].trim();
-        } else {
-            ip = request.getRemoteAddr();
-        }
+        String ip = request.getRemoteAddr();
         if (!StringUtils.hasText(ip)) {
             return "";
         }

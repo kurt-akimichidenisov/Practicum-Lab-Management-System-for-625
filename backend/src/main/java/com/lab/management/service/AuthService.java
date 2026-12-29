@@ -125,10 +125,11 @@ public class AuthService {
             throw new BusinessException(Result.CODE_FORBIDDEN, "无权限操作");
         }
 
-        target.setPasswordHash(passwordEncoder.encode(request.getNewPassword()));
-        target.setTokenVersion(target.getTokenVersion() + 1);
-        target.setUpdatedAt(LocalDateTime.now());
-        sysUserMapper.updateById(target);
+        LambdaUpdateWrapper<SysUser> updateWrapper = new LambdaUpdateWrapper<SysUser>()
+                .eq(SysUser::getId, targetUserId)
+                .set(SysUser::getPasswordHash, passwordEncoder.encode(request.getNewPassword()))
+                .setSql("token_version = token_version + 1");
+        sysUserMapper.update(null, updateWrapper);
 
         SysUser operator = sysUserMapper.selectById(currentUserId);
         String content = self

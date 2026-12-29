@@ -5,6 +5,7 @@ import com.lab.management.common.IpUtil;
 import com.lab.management.common.Result;
 import com.lab.management.dto.ChangePasswordRequest;
 import com.lab.management.security.LoginUser;
+import com.lab.management.security.RequireRole;
 import com.lab.management.security.UserContext;
 import com.lab.management.service.AuthService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -25,6 +26,7 @@ public class SysUserController {
         this.authService = authService;
     }
 
+    @RequireRole({"SYS_ADMIN", "LAB_ADMIN", "TEACHER"})
     @PutMapping("/{id}/password")
     public Result<Void> changePassword(@PathVariable Long id,
                                        @Valid @RequestBody ChangePasswordRequest request,

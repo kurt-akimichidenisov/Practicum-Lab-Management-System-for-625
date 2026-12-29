@@ -44,3 +44,7 @@ desktop.ini
 *.bak
 *.dtmp
 .$*
+
+# Backend runtime logs
+logs/
+*.log.gz
