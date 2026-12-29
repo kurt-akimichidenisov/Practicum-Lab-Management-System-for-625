@@ -47,9 +47,9 @@ ALTER TABLE consumable AUTO_INCREMENT = 1;
 -- 3 个固定角色
 -- ----------------------------
 INSERT INTO sys_role (id, role_code, role_name, permission_scope, status, remark, created_at) VALUES
-(1, 'SYS_ADMIN', '系统管理员', '{"menus":["dashboard","room","equipment","borrow","asset","consumable","system"],"actions":["view","add","edit","delete","export","audit"]}', 1, '拥有系统全部菜单与操作权限', '2026-09-01 08:00:00'),
-(2, 'LAB_ADMIN', '实训室管理员', '{"menus":["dashboard","room","equipment","borrow","asset","consumable"],"actions":["view","add","edit","borrow","return","inventory","stock"]}', 1, '负责实训室、设备、资产与耗材的日常管理', '2026-09-01 08:00:00'),
-(3, 'TEACHER', '任课教师', '{"menus":["dashboard","room","equipment","borrow","asset","consumable"],"actions":["view","borrow","return"]}', 1, '查看实训资源并办理设备借用归还', '2026-09-01 08:00:00');
+(1, 'SYS_ADMIN', '系统管理员', '{"menus":["dashboard","system"],"actions":["view","add","edit","delete","export","audit"]}', 1, '负责首页看板与系统设置（用户、角色权限、数据字典、操作日志）', '2026-09-01 08:00:00'),
+(2, 'LAB_ADMIN', '实训室管理员', '{"menus":["dashboard","room","equipment","borrow","asset","consumable"],"actions":["view","add","edit","borrow","return","inventory","stock"]}', 1, '负责实训室、设备台账与借用归还、固定资产与盘点、耗材与出入库管理', '2026-09-01 08:00:00'),
+(3, 'TEACHER', '任课教师', '{"menus":["dashboard","room","equipment","borrow","consumable"],"actions":["view","borrow","return"]}', 1, '查看实训室、设备与耗材信息，办理本人设备借用与归还', '2026-09-01 08:00:00');
 
 -- ----------------------------
 -- 用户（12 条）

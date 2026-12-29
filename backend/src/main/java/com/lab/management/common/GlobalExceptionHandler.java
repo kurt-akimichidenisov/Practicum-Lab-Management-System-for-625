@@ -3,6 +3,7 @@ package com.lab.management.common;
 import jakarta.validation.ConstraintViolationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -55,6 +56,12 @@ public class GlobalExceptionHandler {
     })
     public ResponseEntity<Result<Void>> handleBadRequest(Exception ex) {
         return badRequest("请求参数格式不正确");
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<Result<Void>> handleDataIntegrityViolationException(DataIntegrityViolationException ex) {
+        log.warn("数据完整性冲突", ex);
+        return build(Result.CODE_CONFLICT, "数据冲突：存在重复数据或关联数据");
     }
 
     @ExceptionHandler({NoResourceFoundException.class, NoHandlerFoundException.class})
