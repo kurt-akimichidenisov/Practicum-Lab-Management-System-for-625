@@ -1,0 +1,114 @@
+import type { ReactNode } from 'react'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
+import { Loader2 } from 'lucide-react'
+import { AppLayout } from '@/components/app-layout'
+import { AuthProvider } from '@/components/auth-provider'
+import { Toaster } from '@/components/ui/sonner'
+import { useAuth } from '@/hooks/use-auth'
+import { getFirstAccessiblePath } from '@/lib/menus'
+import { ForbiddenPage } from '@/pages/forbidden-page'
+import { LoginPage } from '@/pages/login-page'
+import { NotFoundPage } from '@/pages/not-found-page'
+import { PlaceholderPage } from '@/pages/placeholder-page'
+import { RoomsPage } from '@/pages/rooms-page'
+
+function MenuGuard({ menu, children }: { menu: string; children: ReactNode }) {
+  const { user } = useAuth()
+  if (!user || !user.menus.includes(menu)) {
+    return <ForbiddenPage />
+  }
+  return <>{children}</>
+}
+
+function HomeRedirect() {
+  const { token, user, initializing } = useAuth()
+
+  if (!token) {
+    return <Navigate to="/login" replace />
+  }
+  if (initializing) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-neutral-50">
+        <Loader2 className="size-6 animate-spin text-neutral-500" />
+      </div>
+    )
+  }
+  if (!user) {
+    return <Navigate to="/login" replace />
+  }
+  return <Navigate to={getFirstAccessiblePath(user.menus)} replace />
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/" element={<HomeRedirect />} />
+          <Route element={<AppLayout />}>
+            <Route
+              path="/dashboard"
+              element={
+                <MenuGuard menu="dashboard">
+                  <PlaceholderPage title="首页看板" />
+                </MenuGuard>
+              }
+            />
+            <Route
+              path="/rooms"
+              element={
+                <MenuGuard menu="room">
+                  <RoomsPage />
+                </MenuGuard>
+              }
+            />
+            <Route
+              path="/equipment"
+              element={
+                <MenuGuard menu="equipment">
+                  <PlaceholderPage title="设备台账" />
+                </MenuGuard>
+              }
+            />
+            <Route
+              path="/borrow"
+              element={
+                <MenuGuard menu="borrow">
+                  <PlaceholderPage title="借用归还" />
+                </MenuGuard>
+              }
+            />
+            <Route
+              path="/assets"
+              element={
+                <MenuGuard menu="asset">
+                  <PlaceholderPage title="固定资产" />
+                </MenuGuard>
+              }
+            />
+            <Route
+              path="/consumables"
+              element={
+                <MenuGuard menu="consumable">
+                  <PlaceholderPage title="耗材管理" />
+                </MenuGuard>
+              }
+            />
+            <Route
+              path="/system"
+              element={
+                <MenuGuard menu="system">
+                  <PlaceholderPage title="系统设置" />
+                </MenuGuard>
+              }
+            />
+            <Route path="/403" element={<ForbiddenPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+        </Routes>
+        <Toaster position="top-center" />
+      </AuthProvider>
+    </BrowserRouter>
+  )
+}
