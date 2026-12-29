@@ -3,6 +3,7 @@ package com.lab.management.controller;
 import com.lab.management.common.PageResult;
 import com.lab.management.common.Result;
 import com.lab.management.entity.LabRoom;
+import com.lab.management.security.RequireRole;
 import com.lab.management.service.LabRoomService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -19,6 +20,7 @@ public class LabRoomController {
         this.labRoomService = labRoomService;
     }
 
+    @RequireRole({"LAB_ADMIN", "TEACHER"})
     @GetMapping
     public Result<PageResult<LabRoom>> page(
             @RequestParam(required = false) String roomName,

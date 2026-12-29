@@ -6,3 +6,7 @@ spring:
     url: jdbc:mysql://127.0.0.1:3306/lab_management?useUnicode=true&characterEncoding=UTF-8&connectionCollation=utf8mb4_general_ci&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
     username: root
     password: 请填写本机数据库密码
+
+# JWT 签名密钥：请填写至少 32 字节的随机字符串（此处仅为占位符）
+jwt:
+  secret: "<在此填写至少32字节的随机密钥>"
