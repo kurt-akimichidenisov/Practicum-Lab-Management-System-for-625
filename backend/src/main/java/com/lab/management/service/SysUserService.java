@@ -21,6 +21,7 @@ import com.lab.management.security.UserContext;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
@@ -135,7 +136,7 @@ public class SysUserService {
         return new SysUserVO(saved != null ? saved : user, role);
     }
 
-    @Transactional
+    @Transactional(isolation = Isolation.READ_COMMITTED)
     public SysUserVO update(Long id, SysUserUpdateRequest request, String clientIp) {
         LoginUser current = requireCurrentUser();
         SysUser target = requireUser(id);
@@ -143,22 +144,24 @@ public class SysUserService {
         SysRole newRole = requireEnabledRole(request.getRoleCode().trim());
 
         List<SysUserRole> links = listRoleLinks(id);
-        Set<Long> currentRoleIds = new HashSet<>();
-        for (SysUserRole link : links) {
-            if (link.getRoleId() != null) {
-                currentRoleIds.add(link.getRoleId());
-            }
-        }
-        boolean roleChanged = !(currentRoleIds.size() == 1
-                && currentRoleIds.contains(newRole.getId()));
+        Set<Long> currentRoleIds = collectRoleIds(links);
+        boolean roleChanged = isRoleChanged(currentRoleIds, newRole);
         SysRole currentRole = findPrimaryRole(links);
 
-        if (roleChanged
-                && Integer.valueOf(STATUS_ENABLED).equals(target.getStatus())
-                && currentRoleIds.contains(sysAdminRoleId())
-                && !ROLE_SYS_ADMIN.equals(newRole.getRoleCode())
-                && countOtherEnabledSysAdmins(id) == 0L) {
-            throw new BusinessException(Result.CODE_CONFLICT, "至少保留一个启用的系统管理员");
+        if (roleChanged) {
+            sysRoleMapper.lockSysAdminRole();
+            target = requireUser(id);
+            links = listRoleLinks(id);
+            currentRoleIds = collectRoleIds(links);
+            roleChanged = isRoleChanged(currentRoleIds, newRole);
+            currentRole = findPrimaryRole(links);
+            if (roleChanged
+                    && Integer.valueOf(STATUS_ENABLED).equals(target.getStatus())
+                    && currentRoleIds.contains(sysAdminRoleId())
+                    && !ROLE_SYS_ADMIN.equals(newRole.getRoleCode())
+                    && countOtherEnabledSysAdmins(id) == 0L) {
+                throw new BusinessException(Result.CODE_CONFLICT, "至少保留一个启用的系统管理员");
+            }
         }
 
         LambdaUpdateWrapper<SysUser> wrapper = new LambdaUpdateWrapper<SysUser>()
@@ -203,8 +206,11 @@ public class SysUserService {
         if (status == null || (status != STATUS_ENABLED && status != STATUS_DISABLED)) {
             throw new BusinessException(Result.CODE_BAD_REQUEST, "状态只能是0或1");
         }
-        SysUser target = requireUser(id);
         boolean disabling = status == STATUS_DISABLED;
+        if (disabling) {
+            sysRoleMapper.lockSysAdminRole();
+        }
+        SysUser target = requireUser(id);
         Integer previousStatus = target.getStatus();
 
         if (disabling && id.equals(current.getUserId())) {
@@ -258,6 +264,20 @@ public class SysUserService {
     private Long sysAdminRoleId() {
         SysRole role = findRoleByCode(ROLE_SYS_ADMIN);
         return role == null ? null : role.getId();
+    }
+
+    private Set<Long> collectRoleIds(List<SysUserRole> links) {
+        Set<Long> roleIds = new HashSet<>();
+        for (SysUserRole link : links) {
+            if (link.getRoleId() != null) {
+                roleIds.add(link.getRoleId());
+            }
+        }
+        return roleIds;
+    }
+
+    private boolean isRoleChanged(Set<Long> currentRoleIds, SysRole newRole) {
+        return !(currentRoleIds.size() == 1 && currentRoleIds.contains(newRole.getId()));
     }
 
     private boolean isSysAdmin(Long userId) {
