@@ -12,6 +12,7 @@ import {
   Search,
   Trash2,
 } from 'lucide-react'
+import { useSearchParams } from 'react-router'
 import { toast } from 'sonner'
 import api from '@/lib/api'
 import { useAuth } from '@/hooks/use-auth'
@@ -166,11 +167,16 @@ export function ConsumableLedgerPanel({ readOnly }: { readOnly: boolean }) {
   const canDelete = actions.includes('delete')
   const canStock = actions.includes('stock')
   const showActionsColumn = !readOnly && (canEdit || canDelete || canStock)
+  const [searchParams] = useSearchParams()
+  const initialLowStock = searchParams.get('lowStock') === 'true'
 
-  const [filterForm, setFilterForm] = useState({ keyword: '', lowStock: false })
+  const [filterForm, setFilterForm] = useState({
+    keyword: '',
+    lowStock: initialLowStock,
+  })
   const [query, setQuery] = useState<QueryState>({
     keyword: '',
-    lowStock: false,
+    lowStock: initialLowStock,
     page: 1,
     sortField: 'consumableCode',
     sortOrder: 'asc',

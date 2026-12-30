@@ -206,6 +206,13 @@ public class FixedAssetService {
         return new FixedAssetStatisticsResponse(byCategory, byYear, byDepartment);
     }
 
+    /**
+     * 统计已到折旧年限的资产数量，供首页看板复用固定资产模块的折旧规则。
+     */
+    public long countDepreciationDue() {
+        return fixedAssetMapper.countDepreciationDue(LocalDate.now(), DEFAULT_USEFUL_LIFE_YEARS);
+    }
+
     @Transactional
     public FixedAssetVO create(FixedAssetRequest request, String clientIp) {
         LoginUser current = requireCurrentUser();

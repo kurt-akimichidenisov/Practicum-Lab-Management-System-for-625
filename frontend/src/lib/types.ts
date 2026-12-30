@@ -37,6 +37,76 @@ export interface PageResult<T> {
   total: number
 }
 
+export interface DashboardRoomSummary {
+  total: number
+  available: number
+  maintenance: number
+  disabled: number
+}
+
+export interface DashboardEquipmentSummary {
+  total: number
+  inUse: number
+  idle: number
+  repair: number
+  scrapped: number
+}
+
+export interface DashboardBorrowSummary {
+  borrowing: number
+  overdue: number
+}
+
+export interface DashboardAssetSummary {
+  total: number
+  originalValueTotal: number
+  depreciationDue: number
+}
+
+export interface DashboardConsumableSummary {
+  total: number
+  lowStock: number
+}
+
+export interface DashboardSystemSummary {
+  totalUsers: number
+  enabledUsers: number
+  todayOperLogs: number
+}
+
+export interface DashboardSummary {
+  room: DashboardRoomSummary | null
+  equipment: DashboardEquipmentSummary | null
+  borrow: DashboardBorrowSummary | null
+  asset: DashboardAssetSummary | null
+  consumable: DashboardConsumableSummary | null
+  system: DashboardSystemSummary | null
+}
+
+export interface OverdueBorrowAlert {
+  borrowNo: string
+  equipmentCode: string
+  equipmentName: string
+  borrowerName: string
+  dueTime: string
+  overdueDays: number
+}
+
+export interface LowStockAlert {
+  consumableCode: string
+  consumableName: string
+  currentStock: number
+  minStockThreshold: number
+  unit: string
+}
+
+export interface DashboardAlerts {
+  overdueBorrows: OverdueBorrowAlert[]
+  overdueBorrowTotal: number
+  lowStockItems: LowStockAlert[]
+  lowStockTotal: number
+}
+
 export interface EquipmentItem {
   equipmentCode: string
   equipmentName: string

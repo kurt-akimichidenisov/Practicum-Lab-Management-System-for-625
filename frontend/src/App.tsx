@@ -12,10 +12,10 @@ import { NotFoundPage } from '@/pages/not-found-page'
 import { EquipmentDetailPage } from '@/pages/equipment-detail-page'
 import { EquipmentsPage } from '@/pages/equipments-page'
 import { BorrowsPage } from '@/pages/borrows-page'
+import { DashboardPage } from '@/pages/dashboard-page'
 import { AssetDetailPage } from '@/pages/asset-detail-page'
 import { AssetsPage } from '@/pages/assets-page'
 import { ConsumablesPage } from '@/pages/consumables-page'
-import { PlaceholderPage } from '@/pages/placeholder-page'
 import { RoomDetailPage } from '@/pages/room-detail-page'
 import { RoomsPage } from '@/pages/rooms-page'
 import { SystemPage } from '@/pages/system-page'
@@ -67,7 +67,7 @@ export default function App() {
               path="/dashboard"
               element={
                 <MenuGuard menu="dashboard">
-                  <PlaceholderPage title="首页看板" />
+                  <DashboardPage />
                 </MenuGuard>
               }
             />

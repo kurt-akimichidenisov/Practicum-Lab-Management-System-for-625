@@ -10,6 +10,7 @@ import {
   RotateCcw,
   Search,
 } from 'lucide-react'
+import { useSearchParams } from 'react-router'
 import { toast } from 'sonner'
 import api from '@/lib/api'
 import { useAuth } from '@/hooks/use-auth'
@@ -476,12 +477,19 @@ export function BorrowsPage() {
   const actions = user?.actions ?? []
   const canBorrow = actions.includes('borrow')
   const canReturn = actions.includes('return')
+  const [searchParams] = useSearchParams()
+  const overdueParam = searchParams.get('overdue')
+  const initialOverdue: OverdueFilter =
+    overdueParam === 'true' ? 'true' : overdueParam === 'false' ? 'false' : ''
 
-  const [filterForm, setFilterForm] = useState({ ...EMPTY_FILTER_FORM })
+  const [filterForm, setFilterForm] = useState({
+    ...EMPTY_FILTER_FORM,
+    overdue: initialOverdue || 'all',
+  })
   const [query, setQuery] = useState<QueryState>({
     keyword: '',
     borrowStatus: '',
-    overdue: '',
+    overdue: initialOverdue,
     page: 1,
     sortField: 'borrowTime',
     sortOrder: 'desc',
