@@ -10,6 +10,7 @@ import { ForbiddenPage } from '@/pages/forbidden-page'
 import { LoginPage } from '@/pages/login-page'
 import { NotFoundPage } from '@/pages/not-found-page'
 import { PlaceholderPage } from '@/pages/placeholder-page'
+import { RoomDetailPage } from '@/pages/room-detail-page'
 import { RoomsPage } from '@/pages/rooms-page'
 
 function MenuGuard({ menu, children }: { menu: string; children: ReactNode }) {
@@ -60,6 +61,14 @@ export default function App() {
               element={
                 <MenuGuard menu="room">
                   <RoomsPage />
+                </MenuGuard>
+              }
+            />
+            <Route
+              path="/rooms/:id"
+              element={
+                <MenuGuard menu="room">
+                  <RoomDetailPage />
                 </MenuGuard>
               }
             />

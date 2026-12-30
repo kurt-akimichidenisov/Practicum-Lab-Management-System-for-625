@@ -35,3 +35,26 @@ export interface PageResult<T> {
   list: T[]
   total: number
 }
+
+export interface EquipmentItem {
+  equipmentCode: string
+  equipmentName: string
+  status: string
+}
+
+export interface LabRoomDetail extends LabRoom {
+  devices: EquipmentItem[]
+}
+
+export interface LabRoomCreatePayload {
+  room_code: string
+  room_name: string
+  building: string | null
+  floor_no: string
+  capacity: number
+  status: string
+  occupancy_info: string | null
+  remark: string | null
+}
+
+export type LabRoomUpdatePayload = Omit<LabRoomCreatePayload, 'status'>
