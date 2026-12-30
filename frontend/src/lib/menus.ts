@@ -20,7 +20,7 @@ export const MENU_ITEMS: MenuItem[] = [
   { code: 'dashboard', label: '首页看板', path: '/dashboard', icon: LayoutDashboard },
   { code: 'room', label: '实训室管理', path: '/rooms', icon: DoorOpen },
   { code: 'equipment', label: '设备', path: '/equipments', icon: Monitor },
-  { code: 'borrow', label: '借用归还', path: '/borrow', icon: ArrowLeftRight },
+  { code: 'borrow', label: '借用', path: '/borrows', icon: ArrowLeftRight },
   { code: 'asset', label: '固定资产', path: '/assets', icon: Package },
   { code: 'consumable', label: '耗材管理', path: '/consumables', icon: Boxes },
   { code: 'system', label: '系统设置', path: '/system', icon: Settings },

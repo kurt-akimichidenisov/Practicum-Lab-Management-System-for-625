@@ -11,6 +11,7 @@ import { LoginPage } from '@/pages/login-page'
 import { NotFoundPage } from '@/pages/not-found-page'
 import { EquipmentDetailPage } from '@/pages/equipment-detail-page'
 import { EquipmentsPage } from '@/pages/equipments-page'
+import { BorrowsPage } from '@/pages/borrows-page'
 import { PlaceholderPage } from '@/pages/placeholder-page'
 import { RoomDetailPage } from '@/pages/room-detail-page'
 import { RoomsPage } from '@/pages/rooms-page'
@@ -91,10 +92,10 @@ export default function App() {
               }
             />
             <Route
-              path="/borrow"
+              path="/borrows"
               element={
                 <MenuGuard menu="borrow">
-                  <PlaceholderPage title="借用归还" />
+                  <BorrowsPage />
                 </MenuGuard>
               }
             />

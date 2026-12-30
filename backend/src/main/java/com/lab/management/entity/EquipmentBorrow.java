@@ -7,7 +7,7 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import java.time.LocalDateTime;
 
 /**
- * 设备借用归还记录表 equipment_borrow（当前仅用于查询）
+ * 设备借用归还记录表 equipment_borrow
  */
 @TableName("equipment_borrow")
 public class EquipmentBorrow {

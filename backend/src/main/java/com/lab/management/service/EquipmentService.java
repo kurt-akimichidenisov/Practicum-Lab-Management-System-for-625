@@ -234,17 +234,22 @@ public class EquipmentService {
         if (status.equals(existing.getStatus())) {
             throw new BusinessException(Result.CODE_BAD_REQUEST, "设备状态未发生变化");
         }
-        Long activeBorrowCount = equipmentBorrowMapper.selectCount(new LambdaQueryWrapper<EquipmentBorrow>()
-                .eq(EquipmentBorrow::getEquipmentId, id)
-                .eq(EquipmentBorrow::getBorrowStatus, BORROW_STATUS_BORROWING));
-        if (activeBorrowCount != null && activeBorrowCount > 0) {
-            throw new BusinessException(Result.CODE_CONFLICT, "设备借用中，不能手动改状态");
-        }
-
         LocalDateTime now = LocalDateTime.now();
-        equipmentMapper.update(null, new LambdaUpdateWrapper<Equipment>()
+        int updatedRows = equipmentMapper.update(null, new LambdaUpdateWrapper<Equipment>()
                 .eq(Equipment::getId, id)
-                .set(Equipment::getStatus, status));
+                .eq(Equipment::getStatus, existing.getStatus())
+                .set(Equipment::getStatus, status)
+                .notExists("SELECT 1 FROM equipment_borrow WHERE equipment_id = equipment.id"
+                        + " AND borrow_status = '借用中'"));
+        if (updatedRows == 0) {
+            Long activeBorrowCount = equipmentBorrowMapper.selectCount(new LambdaQueryWrapper<EquipmentBorrow>()
+                    .eq(EquipmentBorrow::getEquipmentId, id)
+                    .eq(EquipmentBorrow::getBorrowStatus, BORROW_STATUS_BORROWING));
+            if (activeBorrowCount != null && activeBorrowCount > 0) {
+                throw new BusinessException(Result.CODE_CONFLICT, "设备借用中，不能手动改状态");
+            }
+            throw new BusinessException(Result.CODE_CONFLICT, "设备状态已变化，请刷新后重试");
+        }
 
         EquipmentStatusLog statusLog = new EquipmentStatusLog();
         statusLog.setEquipmentId(id);

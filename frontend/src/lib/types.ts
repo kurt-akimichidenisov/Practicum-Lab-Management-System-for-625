@@ -120,3 +120,30 @@ export interface EquipmentCreatePayload {
 }
 
 export type EquipmentUpdatePayload = EquipmentCreatePayload
+
+export interface BorrowRecord {
+  id: number
+  borrowNo: string
+  equipmentId: number
+  equipmentCode: string | null
+  equipmentName: string | null
+  borrowerId: number
+  borrowerName: string | null
+  handlerId: number | null
+  handlerName: string | null
+  borrowTime: string
+  dueTime: string
+  returnTime: string | null
+  borrowStatus: string
+  purpose: string | null
+  remark: string | null
+  overdue: boolean
+}
+
+export interface BorrowCreatePayload {
+  equipmentId: number
+  dueTime: string
+  purpose: string | null
+  remark?: string | null
+  borrowerUsername?: string
+}

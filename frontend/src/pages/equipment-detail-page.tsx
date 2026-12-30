@@ -231,8 +231,11 @@ export function EquipmentDetailPage() {
           </Card>
 
           <Card className="py-0">
-            <CardHeader className="border-b px-4 py-3">
+            <CardHeader className="flex flex-row items-center justify-between gap-3 border-b px-4 py-3">
               <CardTitle className="text-base">当前借用情况</CardTitle>
+              <Button asChild variant="outline" size="sm">
+                <Link to="/borrows">查看借用记录</Link>
+              </Button>
             </CardHeader>
             <CardContent className="p-4">
               {equipment.currentBorrow ? (
