@@ -71,6 +71,9 @@ function formatDateTime(value: string | null | undefined): string {
 export function UserManagementPanel() {
   const { user: currentUser } = useAuth()
   const currentUserId = currentUser?.id ?? null
+  const actions = currentUser?.actions ?? []
+  const canAdd = actions.includes('add')
+  const canEdit = actions.includes('edit')
 
   const [filterForm, setFilterForm] = useState({ ...EMPTY_FILTER })
   const [query, setQuery] = useState<UserQueryState>({
@@ -206,10 +209,12 @@ export function UserManagementPanel() {
             管理账号、姓名、部门与角色，可启用、停用账号或重置密码
           </p>
         </div>
-        <Button onClick={() => setFormDialog({ mode: 'create', user: null })}>
-          <Plus className="size-4" />
-          新增用户
-        </Button>
+        {canAdd ? (
+          <Button onClick={() => setFormDialog({ mode: 'create', user: null })}>
+            <Plus className="size-4" />
+            新增用户
+          </Button>
+        ) : null}
       </div>
 
       <Card className="py-0">
@@ -361,16 +366,18 @@ export function UserManagementPanel() {
                       </TableCell>
                       <TableCell className="pr-4">
                         <div className="flex items-center gap-1">
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() =>
-                              setFormDialog({ mode: 'edit', user })
-                            }
-                          >
-                            <Pencil className="size-4" />
-                            编辑
-                          </Button>
+                          {canEdit ? (
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() =>
+                                setFormDialog({ mode: 'edit', user })
+                              }
+                            >
+                              <Pencil className="size-4" />
+                              编辑
+                            </Button>
+                          ) : null}
                           <Button
                             variant="ghost"
                             size="sm"
@@ -379,7 +386,7 @@ export function UserManagementPanel() {
                             <KeyRound className="size-4" />
                             重置密码
                           </Button>
-                          {!isSelf ? (
+                          {!isSelf && canEdit ? (
                             user.status === 1 ? (
                               <Button
                                 variant="ghost"

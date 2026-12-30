@@ -8,6 +8,7 @@ import com.lab.management.dto.LabRoomDetailResponse;
 import com.lab.management.dto.LabRoomStatusRequest;
 import com.lab.management.dto.LabRoomUpdateRequest;
 import com.lab.management.entity.LabRoom;
+import com.lab.management.security.RequirePermission;
 import com.lab.management.security.RequireRole;
 import com.lab.management.service.LabRoomService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -34,6 +35,7 @@ public class LabRoomController {
     }
 
     @RequireRole({"LAB_ADMIN", "TEACHER"})
+    @RequirePermission(menus = {"room", "equipment", "asset"}, action = "view")
     @GetMapping
     public Result<PageResult<LabRoom>> page(
             @RequestParam(required = false) String roomName,
@@ -49,12 +51,14 @@ public class LabRoomController {
     }
 
     @RequireRole({"LAB_ADMIN", "TEACHER"})
+    @RequirePermission(menus = {"room", "equipment", "asset"}, action = "view")
     @GetMapping("/{id}")
     public Result<LabRoomDetailResponse> detail(@PathVariable Long id) {
         return Result.ok(labRoomService.detail(id));
     }
 
     @RequireRole({"LAB_ADMIN"})
+    @RequirePermission(menus = {"room"}, action = "add")
     @PostMapping
     public Result<LabRoom> create(@Valid @RequestBody LabRoomCreateRequest request,
                                   HttpServletRequest httpRequest) {
@@ -62,6 +66,7 @@ public class LabRoomController {
     }
 
     @RequireRole({"LAB_ADMIN"})
+    @RequirePermission(menus = {"room"}, action = "edit")
     @PutMapping("/{id}")
     public Result<LabRoom> update(@PathVariable Long id,
                                   @Valid @RequestBody LabRoomUpdateRequest request,
@@ -70,6 +75,7 @@ public class LabRoomController {
     }
 
     @RequireRole({"LAB_ADMIN"})
+    @RequirePermission(menus = {"room"}, action = "edit")
     @PatchMapping("/{id}/status")
     public Result<LabRoom> updateStatus(@PathVariable Long id,
                                         @Valid @RequestBody LabRoomStatusRequest request,
@@ -79,6 +85,7 @@ public class LabRoomController {
     }
 
     @RequireRole({"LAB_ADMIN"})
+    @RequirePermission(menus = {"room"}, action = "delete")
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id, HttpServletRequest httpRequest) {
         labRoomService.delete(id, IpUtil.getClientIp(httpRequest));

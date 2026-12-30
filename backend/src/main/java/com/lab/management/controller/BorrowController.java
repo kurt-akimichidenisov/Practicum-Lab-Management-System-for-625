@@ -5,6 +5,7 @@ import com.lab.management.common.PageResult;
 import com.lab.management.common.Result;
 import com.lab.management.dto.BorrowCreateRequest;
 import com.lab.management.dto.BorrowVO;
+import com.lab.management.security.RequirePermission;
 import com.lab.management.security.RequireRole;
 import com.lab.management.service.BorrowService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -29,6 +30,7 @@ public class BorrowController {
     }
 
     @RequireRole({"LAB_ADMIN", "TEACHER"})
+    @RequirePermission(menus = {"borrow"}, action = "view")
     @GetMapping
     public Result<PageResult<BorrowVO>> page(
             @RequestParam(required = false) String keyword,
@@ -43,6 +45,7 @@ public class BorrowController {
     }
 
     @RequireRole({"LAB_ADMIN", "TEACHER"})
+    @RequirePermission(menus = {"borrow"}, action = "borrow")
     @PostMapping
     public Result<BorrowVO> create(@Valid @RequestBody BorrowCreateRequest request,
                                    HttpServletRequest httpRequest) {
@@ -50,6 +53,7 @@ public class BorrowController {
     }
 
     @RequireRole({"LAB_ADMIN", "TEACHER"})
+    @RequirePermission(menus = {"borrow"}, action = "return")
     @PutMapping("/{id}/return")
     public Result<BorrowVO> returnBorrow(@PathVariable Long id, HttpServletRequest httpRequest) {
         return Result.ok(borrowService.returnBorrow(id, IpUtil.getClientIp(httpRequest)));

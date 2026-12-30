@@ -18,6 +18,7 @@ import org.springframework.web.servlet.HandlerInterceptor;
 
 import java.io.IOException;
 import java.lang.annotation.Annotation;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.Set;
 
@@ -97,6 +98,13 @@ public class AuthInterceptor implements HandlerInterceptor {
         Set<String> roles = authService.listRoleCodes(userId);
         if (!hasAnyRole(requireRole, roles)) {
             return writeError(response, Result.CODE_FORBIDDEN, "无权限访问");
+        }
+
+        RequirePermission requirePermission = findAnnotation(handlerMethod, RequirePermission.class);
+        if (requirePermission != null
+                && !authService.hasPermission(userId, Arrays.asList(requirePermission.menus()),
+                requirePermission.action())) {
+            return writeError(response, Result.CODE_FORBIDDEN, "该权限已被关闭");
         }
 
         UserContext.set(new LoginUser(user.getId(), user.getUsername(), user.getRealName(), roles));

@@ -48,7 +48,7 @@ ALTER TABLE consumable AUTO_INCREMENT = 1;
 -- ----------------------------
 INSERT INTO sys_role (id, role_code, role_name, permission_scope, status, remark, created_at) VALUES
 (1, 'SYS_ADMIN', '系统管理员', '{"menus":["dashboard","system"],"actions":["view","add","edit","delete","export","audit"]}', 1, '负责首页看板与系统设置（用户、角色权限、数据字典、操作日志）', '2026-09-01 08:00:00'),
-(2, 'LAB_ADMIN', '实训室管理员', '{"menus":["dashboard","room","equipment","borrow","asset","consumable"],"actions":["view","add","edit","borrow","return","inventory","stock"]}', 1, '负责实训室、设备台账与借用归还、固定资产与盘点、耗材与出入库管理', '2026-09-01 08:00:00'),
+(2, 'LAB_ADMIN', '实训室管理员', '{"menus":["dashboard","room","equipment","borrow","asset","consumable"],"actions":["view","add","edit","delete","borrow","return","inventory","stock"]}', 1, '负责实训室、设备台账与借用归还、固定资产与盘点、耗材与出入库管理', '2026-09-01 08:00:00'),
 (3, 'TEACHER', '任课教师', '{"menus":["dashboard","room","equipment","borrow","consumable"],"actions":["view","borrow","return"]}', 1, '查看实训室、设备与耗材信息，办理本人设备借用与归还', '2026-09-01 08:00:00');
 
 -- ----------------------------

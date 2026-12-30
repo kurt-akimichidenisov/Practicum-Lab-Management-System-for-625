@@ -18,6 +18,7 @@ import {
 } from 'lucide-react'
 import { toast } from 'sonner'
 import api from '@/lib/api'
+import { useAuth } from '@/hooks/use-auth'
 import { cn } from '@/lib/utils'
 import type {
   ApiResult,
@@ -853,6 +854,13 @@ function InventoryCreateDialog({
 }
 
 export function AssetsPage() {
+  const { user } = useAuth()
+  const actions = user?.actions ?? []
+  const canAdd = actions.includes('add')
+  const canEdit = actions.includes('edit')
+  const canDelete = actions.includes('delete')
+  const canInventory = actions.includes('inventory')
+
   const [activeTab, setActiveTab] = useState<AssetTab>('assets')
   const [categories, setCategories] = useState<DictItem[]>([])
   const [rooms, setRooms] = useState<LabRoom[]>([])
@@ -1204,10 +1212,12 @@ export function AssetsPage() {
         <div role="tabpanel" className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="text-sm text-neutral-500">共 {assetTotal} 张资产卡片</span>
-            <Button onClick={() => setFormDialog({ mode: 'create', asset: null })}>
-              <Plus className="size-4" />
-              新增资产
-            </Button>
+            {canAdd ? (
+              <Button onClick={() => setFormDialog({ mode: 'create', asset: null })}>
+                <Plus className="size-4" />
+                新增资产
+              </Button>
+            ) : null}
           </div>
 
           <Card className="py-0">
@@ -1442,33 +1452,39 @@ export function AssetsPage() {
                                 查看
                               </Link>
                             </Button>
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              onClick={() => setInventoryDialog({ asset })}
-                            >
-                              <Check className="size-4" />
-                              盘点
-                            </Button>
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              onClick={() =>
-                                setFormDialog({ mode: 'edit', asset })
-                              }
-                            >
-                              <Pencil className="size-4" />
-                              编辑
-                            </Button>
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-                              onClick={() => setDeleteAsset(asset)}
-                            >
-                              <Trash2 className="size-4" />
-                              删除
-                            </Button>
+                            {canInventory ? (
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => setInventoryDialog({ asset })}
+                              >
+                                <Check className="size-4" />
+                                盘点
+                              </Button>
+                            ) : null}
+                            {canEdit ? (
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={() =>
+                                  setFormDialog({ mode: 'edit', asset })
+                                }
+                              >
+                                <Pencil className="size-4" />
+                                编辑
+                              </Button>
+                            ) : null}
+                            {canDelete ? (
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                                onClick={() => setDeleteAsset(asset)}
+                              >
+                                <Trash2 className="size-4" />
+                                删除
+                              </Button>
+                            ) : null}
                           </div>
                         </TableCell>
                       </TableRow>
@@ -1689,10 +1705,12 @@ export function AssetsPage() {
             <span className="text-sm text-neutral-500">
               共 {inventoryTotal} 条盘点记录，按盘点日期倒序
             </span>
-            <Button onClick={() => setInventoryDialog({ asset: null })}>
-              <Plus className="size-4" />
-              登记盘点
-            </Button>
+            {canInventory ? (
+              <Button onClick={() => setInventoryDialog({ asset: null })}>
+                <Plus className="size-4" />
+                登记盘点
+              </Button>
+            ) : null}
           </div>
 
           <Card className="py-0">

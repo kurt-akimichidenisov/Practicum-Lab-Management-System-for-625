@@ -593,7 +593,10 @@ function DeleteRoomDialog({
 
 export function RoomsPage() {
   const { user } = useAuth()
-  const isLabAdmin = user?.roles.includes('LAB_ADMIN') ?? false
+  const actions = user?.actions ?? []
+  const canAdd = actions.includes('add')
+  const canEdit = actions.includes('edit')
+  const canDelete = actions.includes('delete')
 
   const [filterForm, setFilterForm] = useState({ ...EMPTY_FILTER_FORM })
   const [query, setQuery] = useState<QueryState>({ ...EMPTY_QUERY })
@@ -732,7 +735,7 @@ export function RoomsPage() {
           <h1 className="text-2xl font-semibold tracking-tight">实训室管理</h1>
           <p className="mt-1 text-sm text-neutral-500">查询实训室信息与当前占用情况</p>
         </div>
-        {isLabAdmin ? (
+        {canAdd ? (
           <Button onClick={() => setFormDialog({ mode: 'create', room: null })}>
             <Plus className="size-4" />
             新增实训室
@@ -916,7 +919,7 @@ export function RoomsPage() {
                             查看
                           </Link>
                         </Button>
-                        {isLabAdmin ? (
+                        {canEdit ? (
                           <>
                             <Button
                               variant="ghost"
@@ -935,16 +938,18 @@ export function RoomsPage() {
                             >
                               改状态
                             </Button>
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-                              onClick={() => setDeleteRoom(room)}
-                            >
-                              <Trash2 className="size-4" />
-                              删除
-                            </Button>
                           </>
+                        ) : null}
+                        {canDelete ? (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                            onClick={() => setDeleteRoom(room)}
+                          >
+                            <Trash2 className="size-4" />
+                            删除
+                          </Button>
                         ) : null}
                       </div>
                     </TableCell>

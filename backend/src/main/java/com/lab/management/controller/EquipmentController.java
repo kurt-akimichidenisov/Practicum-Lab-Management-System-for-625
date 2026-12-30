@@ -10,6 +10,7 @@ import com.lab.management.dto.EquipmentUpdateRequest;
 import com.lab.management.dto.EquipmentVO;
 import com.lab.management.entity.Equipment;
 import com.lab.management.entity.EquipmentStatusLog;
+import com.lab.management.security.RequirePermission;
 import com.lab.management.security.RequireRole;
 import com.lab.management.service.EquipmentService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -36,6 +37,7 @@ public class EquipmentController {
     }
 
     @RequireRole({"LAB_ADMIN", "TEACHER"})
+    @RequirePermission(menus = {"equipment"}, action = "view")
     @GetMapping
     public Result<PageResult<EquipmentVO>> page(
             @RequestParam(required = false) String keyword,
@@ -51,6 +53,7 @@ public class EquipmentController {
     }
 
     @RequireRole({"LAB_ADMIN", "TEACHER"})
+    @RequirePermission(menus = {"borrow"}, action = "view")
     @GetMapping("/idle")
     public Result<PageResult<EquipmentVO>> idle(
             @RequestParam(required = false) String keyword,
@@ -61,12 +64,14 @@ public class EquipmentController {
     }
 
     @RequireRole({"LAB_ADMIN", "TEACHER"})
+    @RequirePermission(menus = {"equipment"}, action = "view")
     @GetMapping("/{id}")
     public Result<EquipmentDetailResponse> detail(@PathVariable Long id) {
         return Result.ok(equipmentService.detail(id));
     }
 
     @RequireRole({"LAB_ADMIN"})
+    @RequirePermission(menus = {"equipment"}, action = "add")
     @PostMapping
     public Result<Equipment> create(@Valid @RequestBody EquipmentCreateRequest request,
                                     HttpServletRequest httpRequest) {
@@ -74,6 +79,7 @@ public class EquipmentController {
     }
 
     @RequireRole({"LAB_ADMIN"})
+    @RequirePermission(menus = {"equipment"}, action = "edit")
     @PutMapping("/{id}")
     public Result<Equipment> update(@PathVariable Long id,
                                     @Valid @RequestBody EquipmentUpdateRequest request,
@@ -82,6 +88,7 @@ public class EquipmentController {
     }
 
     @RequireRole({"LAB_ADMIN"})
+    @RequirePermission(menus = {"equipment"}, action = "delete")
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id, HttpServletRequest httpRequest) {
         equipmentService.delete(id, IpUtil.getClientIp(httpRequest));
@@ -89,6 +96,7 @@ public class EquipmentController {
     }
 
     @RequireRole({"LAB_ADMIN"})
+    @RequirePermission(menus = {"equipment"}, action = "edit")
     @PatchMapping("/{id}/status")
     public Result<Equipment> updateStatus(@PathVariable Long id,
                                           @Valid @RequestBody EquipmentStatusRequest request,
@@ -97,6 +105,7 @@ public class EquipmentController {
     }
 
     @RequireRole({"LAB_ADMIN", "TEACHER"})
+    @RequirePermission(menus = {"equipment"}, action = "view")
     @GetMapping("/{id}/status-logs")
     public Result<PageResult<EquipmentStatusLog>> statusLogs(
             @PathVariable Long id,

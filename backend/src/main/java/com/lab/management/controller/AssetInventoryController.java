@@ -5,6 +5,7 @@ import com.lab.management.common.PageResult;
 import com.lab.management.common.Result;
 import com.lab.management.dto.AssetInventoryCreateRequest;
 import com.lab.management.dto.AssetInventoryVO;
+import com.lab.management.security.RequirePermission;
 import com.lab.management.security.RequireRole;
 import com.lab.management.service.AssetInventoryService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -30,6 +31,7 @@ public class AssetInventoryController {
     }
 
     @RequireRole({"LAB_ADMIN"})
+    @RequirePermission(menus = {"asset"}, action = "view")
     @GetMapping
     public Result<PageResult<AssetInventoryVO>> page(
             @RequestParam(required = false) String keyword,
@@ -45,6 +47,7 @@ public class AssetInventoryController {
     }
 
     @RequireRole({"LAB_ADMIN"})
+    @RequirePermission(menus = {"asset"}, action = "inventory")
     @PostMapping
     public Result<AssetInventoryVO> create(@Valid @RequestBody AssetInventoryCreateRequest request,
                                            HttpServletRequest httpRequest) {

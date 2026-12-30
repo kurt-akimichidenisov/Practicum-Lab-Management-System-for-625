@@ -1,59 +1,22 @@
 import { useState } from 'react'
-import {
-  BookOpen,
-  FileText,
-  ShieldCheck,
-  Users,
-  type LucideIcon,
-} from 'lucide-react'
+import { BookOpen, FileText, ShieldCheck, Users, type LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { DictManagementPanel } from '@/components/dict-management-panel'
+import { OperLogPanel } from '@/components/oper-log-panel'
+import { RolePermissionPanel } from '@/components/role-permission-panel'
 import { UserManagementPanel } from '@/components/user-management-panel'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
 
 type SystemTab = 'users' | 'roles' | 'dicts' | 'logs'
 
-const TABS: {
-  key: SystemTab
-  label: string
-  icon: LucideIcon
-  placeholder: string
-}[] = [
-  {
-    key: 'users',
-    label: '用户管理',
-    icon: Users,
-    placeholder: '管理用户账号与角色',
-  },
-  {
-    key: 'roles',
-    label: '角色权限',
-    icon: ShieldCheck,
-    placeholder: '角色权限配置将在下一步实现。',
-  },
-  {
-    key: 'dicts',
-    label: '数据字典',
-    icon: BookOpen,
-    placeholder: '数据字典维护将在下一步实现。',
-  },
-  {
-    key: 'logs',
-    label: '操作日志',
-    icon: FileText,
-    placeholder: '操作日志查询将在下一步实现。',
-  },
+const TABS: { key: SystemTab; label: string; icon: LucideIcon }[] = [
+  { key: 'users', label: '用户管理', icon: Users },
+  { key: 'roles', label: '角色权限', icon: ShieldCheck },
+  { key: 'dicts', label: '数据字典', icon: BookOpen },
+  { key: 'logs', label: '操作日志', icon: FileText },
 ]
 
 export function SystemPage() {
   const [activeTab, setActiveTab] = useState<SystemTab>('users')
-  const activeItem = TABS.find((tab) => tab.key === activeTab) ?? TABS[0]
-  const ActiveIcon = activeItem.icon
 
   return (
     <div className="space-y-6">
@@ -92,20 +55,22 @@ export function SystemPage() {
         <div role="tabpanel" aria-label="用户管理">
           <UserManagementPanel />
         </div>
-      ) : (
-        <div role="tabpanel" aria-label={activeItem.label}>
-          <Card>
-            <CardHeader className="items-center text-center">
-              <div className="mb-2 flex size-12 items-center justify-center rounded-full bg-neutral-100 text-neutral-500">
-                <ActiveIcon className="size-6" />
-              </div>
-              <CardTitle>{activeItem.label}</CardTitle>
-              <CardDescription>{activeItem.placeholder}</CardDescription>
-            </CardHeader>
-            <CardContent />
-          </Card>
+      ) : null}
+      {activeTab === 'roles' ? (
+        <div role="tabpanel" aria-label="角色权限">
+          <RolePermissionPanel />
         </div>
-      )}
+      ) : null}
+      {activeTab === 'dicts' ? (
+        <div role="tabpanel" aria-label="数据字典">
+          <DictManagementPanel />
+        </div>
+      ) : null}
+      {activeTab === 'logs' ? (
+        <div role="tabpanel" aria-label="操作日志">
+          <OperLogPanel />
+        </div>
+      ) : null}
     </div>
   )
 }

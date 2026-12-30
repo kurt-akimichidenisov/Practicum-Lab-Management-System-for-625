@@ -473,6 +473,9 @@ function ReturnBorrowDialog({
 export function BorrowsPage() {
   const { user } = useAuth()
   const isLabAdmin = user?.roles.includes('LAB_ADMIN') ?? false
+  const actions = user?.actions ?? []
+  const canBorrow = actions.includes('borrow')
+  const canReturn = actions.includes('return')
 
   const [filterForm, setFilterForm] = useState({ ...EMPTY_FILTER_FORM })
   const [query, setQuery] = useState<QueryState>({
@@ -604,10 +607,12 @@ export function BorrowsPage() {
             查询设备借用记录，登记借用与归还，跟踪超期情况
           </p>
         </div>
-        <Button onClick={() => setCreateDialogOpen(true)}>
-          <Plus className="size-4" />
-          登记借用
-        </Button>
+        {canBorrow ? (
+          <Button onClick={() => setCreateDialogOpen(true)}>
+            <Plus className="size-4" />
+            登记借用
+          </Button>
+        ) : null}
       </div>
 
       <Card className="py-0">
@@ -781,7 +786,8 @@ export function BorrowsPage() {
                       </div>
                     </TableCell>
                     <TableCell className="pr-4">
-                      {record.borrowStatus === '借用中' &&
+                      {canReturn &&
+                      record.borrowStatus === '借用中' &&
                       (isLabAdmin || record.borrowerId === user?.id) ? (
                         <Button
                           variant="ghost"

@@ -31,7 +31,8 @@ export function getStoredUser(): UserInfo | null {
       typeof candidate.username !== 'string' ||
       typeof candidate.realName !== 'string' ||
       !Array.isArray(candidate.roles) ||
-      !Array.isArray(candidate.menus)
+      !Array.isArray(candidate.menus) ||
+      !Array.isArray(candidate.actions)
     ) {
       return null
     }

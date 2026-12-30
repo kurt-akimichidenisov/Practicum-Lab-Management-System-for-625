@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import { toast } from 'sonner'
 import api from '@/lib/api'
+import { useAuth } from '@/hooks/use-auth'
 import type { ApiResult, Consumable, PageResult } from '@/lib/types'
 import { ConsumableFormDialog } from '@/components/consumable-form-dialog'
 import { ConsumableStockInDialog } from '@/components/consumable-stock-in-dialog'
@@ -158,6 +159,14 @@ function DeleteConsumableDialog({
 }
 
 export function ConsumableLedgerPanel({ readOnly }: { readOnly: boolean }) {
+  const { user } = useAuth()
+  const actions = user?.actions ?? []
+  const canAdd = actions.includes('add')
+  const canEdit = actions.includes('edit')
+  const canDelete = actions.includes('delete')
+  const canStock = actions.includes('stock')
+  const showActionsColumn = !readOnly && (canEdit || canDelete || canStock)
+
   const [filterForm, setFilterForm] = useState({ keyword: '', lowStock: false })
   const [query, setQuery] = useState<QueryState>({
     keyword: '',
@@ -227,7 +236,7 @@ export function ConsumableLedgerPanel({ readOnly }: { readOnly: boolean }) {
   }, [query, reloadKey])
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE))
-  const columnCount = readOnly ? 10 : 11
+  const columnCount = showActionsColumn ? 11 : 10
 
   const handleSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -289,7 +298,7 @@ export function ConsumableLedgerPanel({ readOnly }: { readOnly: boolean }) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="text-sm text-neutral-500">共 {total} 种耗材</span>
-        {!readOnly ? (
+        {!readOnly && canAdd ? (
           <Button onClick={() => setFormDialog({ mode: 'create', item: null })}>
             <Plus className="size-4" />
             新增耗材
@@ -399,7 +408,7 @@ export function ConsumableLedgerPanel({ readOnly }: { readOnly: boolean }) {
                   sortOrder={query.sortOrder}
                   onSort={handleSort}
                 />
-                {!readOnly ? <TableHead className="pr-4">操作</TableHead> : null}
+                {showActionsColumn ? <TableHead className="pr-4">操作</TableHead> : null}
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -448,42 +457,50 @@ export function ConsumableLedgerPanel({ readOnly }: { readOnly: boolean }) {
                     <TableCell className="whitespace-nowrap text-neutral-500">
                       {formatDateTime(item.createdAt)}
                     </TableCell>
-                    {!readOnly ? (
+                    {showActionsColumn ? (
                       <TableCell className="pr-4">
                         <div className="flex items-center gap-1">
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => setStockInItem(item)}
-                          >
-                            入库
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => setStockOutItem(item)}
-                          >
-                            出库
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() =>
-                              setFormDialog({ mode: 'edit', item })
-                            }
-                          >
-                            <Pencil className="size-4" />
-                            编辑
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-                            onClick={() => setDeleteItem(item)}
-                          >
-                            <Trash2 className="size-4" />
-                            删除
-                          </Button>
+                          {canStock ? (
+                            <>
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => setStockInItem(item)}
+                              >
+                                入库
+                              </Button>
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => setStockOutItem(item)}
+                              >
+                                出库
+                              </Button>
+                            </>
+                          ) : null}
+                          {canEdit ? (
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() =>
+                                setFormDialog({ mode: 'edit', item })
+                              }
+                            >
+                              <Pencil className="size-4" />
+                              编辑
+                            </Button>
+                          ) : null}
+                          {canDelete ? (
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                              onClick={() => setDeleteItem(item)}
+                            >
+                              <Trash2 className="size-4" />
+                              删除
+                            </Button>
+                          ) : null}
                         </div>
                       </TableCell>
                     ) : null}

@@ -10,6 +10,7 @@ import com.lab.management.dto.SysUserStatusRequest;
 import com.lab.management.dto.SysUserUpdateRequest;
 import com.lab.management.dto.SysUserVO;
 import com.lab.management.security.LoginUser;
+import com.lab.management.security.RequirePermission;
 import com.lab.management.security.RequireRole;
 import com.lab.management.security.UserContext;
 import com.lab.management.service.AuthService;
@@ -39,6 +40,7 @@ public class SysUserController {
     }
 
     @RequireRole({"SYS_ADMIN"})
+    @RequirePermission(menus = {"system"}, action = "view")
     @GetMapping
     public Result<PageResult<SysUserVO>> page(
             @RequestParam(required = false) String keyword,
@@ -50,6 +52,7 @@ public class SysUserController {
     }
 
     @RequireRole({"SYS_ADMIN"})
+    @RequirePermission(menus = {"system"}, action = "add")
     @PostMapping
     public Result<SysUserVO> create(@Valid @RequestBody SysUserCreateRequest request,
                                     HttpServletRequest httpRequest) {
@@ -57,6 +60,7 @@ public class SysUserController {
     }
 
     @RequireRole({"SYS_ADMIN"})
+    @RequirePermission(menus = {"system"}, action = "edit")
     @PutMapping("/{id}")
     public Result<SysUserVO> update(@PathVariable Long id,
                                     @Valid @RequestBody SysUserUpdateRequest request,
@@ -65,6 +69,7 @@ public class SysUserController {
     }
 
     @RequireRole({"SYS_ADMIN"})
+    @RequirePermission(menus = {"system"}, action = "edit")
     @PatchMapping("/{id}/status")
     public Result<SysUserVO> updateStatus(@PathVariable Long id,
                                           @Valid @RequestBody SysUserStatusRequest request,

@@ -10,6 +10,7 @@ export interface UserInfo {
   realName: string
   roles: string[]
   menus: string[]
+  actions: string[]
 }
 
 export interface LoginResponse {
@@ -331,4 +332,48 @@ export interface SysUserStatusPayload {
 export interface ChangePasswordPayload {
   oldPassword?: string
   newPassword: string
+}
+
+export interface SysRolePermission {
+  id: number
+  roleCode: string
+  roleName: string
+  status: number
+  menus: string[]
+  actions: string[]
+  maxMenus: string[]
+  maxActions: string[]
+}
+
+export interface RolePermissionPayload {
+  menus: string[]
+  actions: string[]
+}
+
+export interface SysDictCreatePayload {
+  dict_type: string
+  dict_code: string
+  dict_name: string
+  sort_order: number
+  status: number
+  remark: string | null
+}
+
+export interface SysDictUpdatePayload {
+  dict_name?: string
+  sort_order?: number
+  status?: number
+  remark?: string
+}
+
+export interface OperLog {
+  id: number
+  operatorId: number | null
+  operatorName: string
+  moduleName: string
+  operType: string
+  operContent: string
+  requestIp: string | null
+  operResult: string
+  operTime: string
 }

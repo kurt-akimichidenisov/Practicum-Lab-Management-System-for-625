@@ -643,7 +643,10 @@ function DeleteEquipmentDialog({
 
 export function EquipmentsPage() {
   const { user } = useAuth()
-  const isLabAdmin = user?.roles.includes('LAB_ADMIN') ?? false
+  const actions = user?.actions ?? []
+  const canAdd = actions.includes('add')
+  const canEdit = actions.includes('edit')
+  const canDelete = actions.includes('delete')
 
   const [filterForm, setFilterForm] = useState({ ...EMPTY_FILTER_FORM })
   const [query, setQuery] = useState<QueryState>({ ...EMPTY_QUERY })
@@ -802,7 +805,7 @@ export function EquipmentsPage() {
           <h1 className="text-2xl font-semibold tracking-tight">设备台账</h1>
           <p className="mt-1 text-sm text-neutral-500">查询设备信息与状态，管理设备台账</p>
         </div>
-        {isLabAdmin ? (
+        {canAdd ? (
           <Button onClick={() => setFormDialog({ mode: 'create', equipment: null })}>
             <Plus className="size-4" />
             新增设备
@@ -1010,7 +1013,7 @@ export function EquipmentsPage() {
                             查看
                           </Link>
                         </Button>
-                        {isLabAdmin ? (
+                        {canEdit ? (
                           <>
                             <Button
                               variant="ghost"
@@ -1029,16 +1032,18 @@ export function EquipmentsPage() {
                             >
                               改状态
                             </Button>
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-                              onClick={() => setDeleteEquipment(equipment)}
-                            >
-                              <Trash2 className="size-4" />
-                              删除
-                            </Button>
                           </>
+                        ) : null}
+                        {canDelete ? (
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                            onClick={() => setDeleteEquipment(equipment)}
+                          >
+                            <Trash2 className="size-4" />
+                            删除
+                          </Button>
                         ) : null}
                       </div>
                     </TableCell>

@@ -7,6 +7,7 @@ import com.lab.management.dto.FixedAssetDetailResponse;
 import com.lab.management.dto.FixedAssetRequest;
 import com.lab.management.dto.FixedAssetStatisticsResponse;
 import com.lab.management.dto.FixedAssetVO;
+import com.lab.management.security.RequirePermission;
 import com.lab.management.security.RequireRole;
 import com.lab.management.service.FixedAssetService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -33,6 +34,7 @@ public class FixedAssetController {
     }
 
     @RequireRole({"LAB_ADMIN"})
+    @RequirePermission(menus = {"asset"}, action = "view")
     @GetMapping
     public Result<PageResult<FixedAssetVO>> page(
             @RequestParam(required = false) String keyword,
@@ -51,18 +53,21 @@ public class FixedAssetController {
     }
 
     @RequireRole({"LAB_ADMIN"})
+    @RequirePermission(menus = {"asset"}, action = "view")
     @GetMapping("/statistics")
     public Result<FixedAssetStatisticsResponse> statistics() {
         return Result.ok(fixedAssetService.statistics());
     }
 
     @RequireRole({"LAB_ADMIN"})
+    @RequirePermission(menus = {"asset"}, action = "view")
     @GetMapping("/{id}")
     public Result<FixedAssetDetailResponse> detail(@PathVariable Long id) {
         return Result.ok(fixedAssetService.detail(id));
     }
 
     @RequireRole({"LAB_ADMIN"})
+    @RequirePermission(menus = {"asset"}, action = "add")
     @PostMapping
     public Result<FixedAssetVO> create(@Valid @RequestBody FixedAssetRequest request,
                                        HttpServletRequest httpRequest) {
@@ -70,6 +75,7 @@ public class FixedAssetController {
     }
 
     @RequireRole({"LAB_ADMIN"})
+    @RequirePermission(menus = {"asset"}, action = "edit")
     @PutMapping("/{id}")
     public Result<FixedAssetVO> update(@PathVariable Long id,
                                        @Valid @RequestBody FixedAssetRequest request,
@@ -78,6 +84,7 @@ public class FixedAssetController {
     }
 
     @RequireRole({"LAB_ADMIN"})
+    @RequirePermission(menus = {"asset"}, action = "delete")
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id, HttpServletRequest httpRequest) {
         fixedAssetService.delete(id, IpUtil.getClientIp(httpRequest));

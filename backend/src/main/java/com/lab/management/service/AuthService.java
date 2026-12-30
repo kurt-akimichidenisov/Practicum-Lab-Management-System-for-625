@@ -28,6 +28,7 @@ import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
@@ -147,16 +148,33 @@ public class AuthService {
         return codes;
     }
 
+    public boolean hasPermission(Long userId, Collection<String> requiredMenus, String action) {
+        if (requiredMenus == null || requiredMenus.isEmpty() || !StringUtils.hasText(action)) {
+            return false;
+        }
+        for (SysRole role : listEnabledRoles(userId)) {
+            PermissionScope scope = readPermissionScope(role);
+            boolean menuAllowed = requiredMenus.stream().anyMatch(scope.menus()::contains);
+            if (menuAllowed && scope.actions().contains(action)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private UserInfoResponse buildUserInfo(SysUser user) {
         List<SysRole> roles = listEnabledRoles(user.getId());
         List<String> roleCodes = new ArrayList<>();
         Set<String> menuSet = new LinkedHashSet<>();
+        Set<String> actionSet = new LinkedHashSet<>();
         for (SysRole role : roles) {
             roleCodes.add(role.getRoleCode());
-            extractMenus(role, menuSet);
+            PermissionScope scope = readPermissionScope(role);
+            menuSet.addAll(scope.menus());
+            actionSet.addAll(scope.actions());
         }
         return new UserInfoResponse(user.getId(), user.getUsername(), user.getRealName(),
-                roleCodes, new ArrayList<>(menuSet));
+                roleCodes, new ArrayList<>(menuSet), new ArrayList<>(actionSet));
     }
 
     private List<SysRole> listEnabledRoles(Long userId) {
@@ -179,22 +197,29 @@ public class AuthService {
                 .orderByAsc(SysRole::getId));
     }
 
-    private void extractMenus(SysRole role, Set<String> menuSet) {
+    private PermissionScope readPermissionScope(SysRole role) {
+        Set<String> menus = new LinkedHashSet<>();
+        Set<String> actions = new LinkedHashSet<>();
         if (!StringUtils.hasText(role.getPermissionScope())) {
-            return;
+            return new PermissionScope(menus, actions);
         }
         try {
             JsonNode root = objectMapper.readTree(role.getPermissionScope());
-            JsonNode menusNode = root.path("menus");
-            if (menusNode.isArray()) {
-                for (JsonNode item : menusNode) {
-                    if (item.isTextual() && StringUtils.hasText(item.asText())) {
-                        menuSet.add(item.asText());
-                    }
-                }
-            }
+            collectStrings(root.path("menus"), menus);
+            collectStrings(root.path("actions"), actions);
         } catch (JsonProcessingException ex) {
             log.warn("角色权限配置不是合法 JSON，roleCode={}", role.getRoleCode());
+        }
+        return new PermissionScope(menus, actions);
+    }
+
+    private void collectStrings(JsonNode node, Set<String> target) {
+        if (node != null && node.isArray()) {
+            for (JsonNode item : node) {
+                if (item.isTextual() && StringUtils.hasText(item.asText())) {
+                    target.add(item.asText());
+                }
+            }
         }
     }
 
@@ -217,5 +242,8 @@ public class AuthService {
             return "";
         }
         return value.length() <= maxLength ? value : value.substring(0, maxLength);
+    }
+
+    private record PermissionScope(Set<String> menus, Set<String> actions) {
     }
 }

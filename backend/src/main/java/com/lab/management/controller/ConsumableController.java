@@ -9,6 +9,7 @@ import com.lab.management.dto.ConsumableStockInRequest;
 import com.lab.management.dto.ConsumableStockOutRequest;
 import com.lab.management.dto.ConsumableStockRecordVO;
 import com.lab.management.dto.ConsumableVO;
+import com.lab.management.security.RequirePermission;
 import com.lab.management.security.RequireRole;
 import com.lab.management.service.ConsumableService;
 import com.lab.management.service.ConsumableStockRecordService;
@@ -42,6 +43,7 @@ public class ConsumableController {
     }
 
     @RequireRole({"LAB_ADMIN", "TEACHER"})
+    @RequirePermission(menus = {"consumable"}, action = "view")
     @GetMapping
     public Result<PageResult<ConsumableVO>> page(
             @RequestParam(required = false) String keyword,
@@ -54,6 +56,7 @@ public class ConsumableController {
     }
 
     @RequireRole({"LAB_ADMIN"})
+    @RequirePermission(menus = {"consumable"}, action = "add")
     @PostMapping
     public Result<ConsumableVO> create(@Valid @RequestBody ConsumableRequest request,
                                        HttpServletRequest httpRequest) {
@@ -61,6 +64,7 @@ public class ConsumableController {
     }
 
     @RequireRole({"LAB_ADMIN"})
+    @RequirePermission(menus = {"consumable"}, action = "stock")
     @PostMapping("/stock-in")
     public Result<ConsumableStockRecordVO> stockIn(@Valid @RequestBody ConsumableStockInRequest request,
                                                    HttpServletRequest httpRequest) {
@@ -68,6 +72,7 @@ public class ConsumableController {
     }
 
     @RequireRole({"LAB_ADMIN"})
+    @RequirePermission(menus = {"consumable"}, action = "stock")
     @PostMapping("/stock-out")
     public Result<ConsumableStockRecordVO> stockOut(@Valid @RequestBody ConsumableStockOutRequest request,
                                                     HttpServletRequest httpRequest) {
@@ -75,6 +80,7 @@ public class ConsumableController {
     }
 
     @RequireRole({"LAB_ADMIN", "TEACHER"})
+    @RequirePermission(menus = {"consumable"}, action = "view")
     @GetMapping("/stock-records")
     public Result<PageResult<ConsumableStockRecordVO>> stockRecords(
             @RequestParam(required = false) String keyword,
@@ -90,6 +96,7 @@ public class ConsumableController {
     }
 
     @RequireRole({"LAB_ADMIN"})
+    @RequirePermission(menus = {"consumable"}, action = "view")
     @GetMapping("/monthly-stats")
     public Result<List<ConsumableMonthlyStatVO>> monthlyStats(
             @RequestParam(required = false) Integer year) {
@@ -97,6 +104,7 @@ public class ConsumableController {
     }
 
     @RequireRole({"LAB_ADMIN"})
+    @RequirePermission(menus = {"consumable"}, action = "edit")
     @PutMapping("/{id}")
     public Result<ConsumableVO> update(@PathVariable Long id,
                                        @Valid @RequestBody ConsumableRequest request,
@@ -105,6 +113,7 @@ public class ConsumableController {
     }
 
     @RequireRole({"LAB_ADMIN"})
+    @RequirePermission(menus = {"consumable"}, action = "delete")
     @DeleteMapping("/{id}")
     public Result<Void> delete(@PathVariable Long id, HttpServletRequest httpRequest) {
         consumableService.delete(id, IpUtil.getClientIp(httpRequest));

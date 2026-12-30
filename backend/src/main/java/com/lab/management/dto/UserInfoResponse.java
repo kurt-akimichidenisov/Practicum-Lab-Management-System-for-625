@@ -9,16 +9,19 @@ public class UserInfoResponse {
     private String realName;
     private List<String> roles;
     private List<String> menus;
+    private List<String> actions;
 
     public UserInfoResponse() {
     }
 
-    public UserInfoResponse(Long id, String username, String realName, List<String> roles, List<String> menus) {
+    public UserInfoResponse(Long id, String username, String realName, List<String> roles,
+                            List<String> menus, List<String> actions) {
         this.id = id;
         this.username = username;
         this.realName = realName;
         this.roles = roles;
         this.menus = menus;
+        this.actions = actions;
     }
 
     public Long getId() {
@@ -59,5 +62,13 @@ public class UserInfoResponse {
 
     public void setMenus(List<String> menus) {
         this.menus = menus;
+    }
+
+    public List<String> getActions() {
+        return actions;
+    }
+
+    public void setActions(List<String> actions) {
+        this.actions = actions;
     }
 }
