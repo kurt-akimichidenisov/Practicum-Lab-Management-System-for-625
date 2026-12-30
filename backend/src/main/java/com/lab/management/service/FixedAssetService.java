@@ -1,6 +1,7 @@
 package com.lab.management.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.support.SFunction;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -28,6 +29,7 @@ import com.lab.management.security.UserContext;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
 import java.math.BigDecimal;
@@ -38,13 +40,10 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Set;
-import java.util.TreeMap;
 
 @Service
 public class FixedAssetService {
@@ -142,8 +141,6 @@ public class FixedAssetService {
     }
 
     public FixedAssetStatisticsResponse statistics() {
-        List<FixedAsset> assets = fixedAssetMapper.selectList(new LambdaQueryWrapper<>());
-
         List<SysDict> categoryDicts = sysDictMapper.selectList(new LambdaQueryWrapper<SysDict>()
                 .eq(SysDict::getDictType, DICT_ASSET_CATEGORY)
                 .orderByAsc(SysDict::getSortOrder)
@@ -159,51 +156,57 @@ public class FixedAssetService {
             categoryOrder.putIfAbsent(dict.getDictCode(), i);
         }
 
-        Map<String, List<FixedAsset>> categoryGroups = new LinkedHashMap<>();
-        TreeMap<Integer, List<FixedAsset>> yearGroups = new TreeMap<>(Comparator.reverseOrder());
-        TreeMap<String, List<FixedAsset>> departmentGroups = new TreeMap<>();
-        for (FixedAsset asset : assets) {
-            if (asset.getAssetCategory() != null) {
-                categoryGroups.computeIfAbsent(asset.getAssetCategory(), key -> new ArrayList<>()).add(asset);
-            }
-            Integer year = asset.getPurchaseYear();
-            if (year == null && asset.getPurchaseDate() != null) {
-                year = asset.getPurchaseDate().getYear();
-            }
-            if (year != null) {
-                yearGroups.computeIfAbsent(year, key -> new ArrayList<>()).add(asset);
-            }
-            if (asset.getDepartment() != null) {
-                departmentGroups.computeIfAbsent(asset.getDepartment(), key -> new ArrayList<>()).add(asset);
-            }
-        }
-
-        List<String> categoryCodes = new ArrayList<>(categoryGroups.keySet());
-        categoryCodes.sort(Comparator
-                .comparingInt((String code) -> categoryOrder.getOrDefault(code, Integer.MAX_VALUE))
-                .thenComparing(Comparator.naturalOrder()));
+        List<Map<String, Object>> categoryRows = fixedAssetMapper.selectMaps(
+                new QueryWrapper<FixedAsset>()
+                        .select("asset_category AS group_key",
+                                "COUNT(*) AS cnt",
+                                "SUM(original_value) AS total_value")
+                        .groupBy("asset_category"));
         List<CategoryStat> byCategory = new ArrayList<>();
-        for (String code : categoryCodes) {
-            List<FixedAsset> group = categoryGroups.get(code);
-            byCategory.add(new CategoryStat(code, categoryNames.getOrDefault(code, code),
-                    group.size(), sumOriginalValue(group)));
+        for (Map<String, Object> row : categoryRows) {
+            String categoryCode = mapString(row.get("group_key"));
+            if (categoryCode == null) {
+                continue;
+            }
+            byCategory.add(new CategoryStat(categoryCode,
+                    categoryNames.getOrDefault(categoryCode, categoryCode),
+                    mapLong(row.get("cnt")), mapDecimal(row.get("total_value"))));
         }
+        byCategory.sort(Comparator
+                .comparingInt((CategoryStat stat) -> categoryOrder.getOrDefault(stat.getCategoryCode(),
+                        Integer.MAX_VALUE))
+                .thenComparing(CategoryStat::getCategoryCode));
 
+        List<Map<String, Object>> yearRows = fixedAssetMapper.selectMaps(
+                new QueryWrapper<FixedAsset>()
+                        .select("purchase_year AS group_key",
+                                "COUNT(*) AS cnt",
+                                "SUM(original_value) AS total_value")
+                        .groupBy("purchase_year"));
         List<YearStat> byYear = new ArrayList<>();
-        for (Map.Entry<Integer, List<FixedAsset>> entry : yearGroups.entrySet()) {
-            byYear.add(new YearStat(entry.getKey(), entry.getValue().size(),
-                    sumOriginalValue(entry.getValue())));
+        for (Map<String, Object> row : yearRows) {
+            byYear.add(new YearStat(mapInteger(row.get("group_key")),
+                    mapLong(row.get("cnt")), mapDecimal(row.get("total_value"))));
         }
+        byYear.sort(Comparator.comparing(YearStat::getPurchaseYear).reversed());
 
+        List<Map<String, Object>> departmentRows = fixedAssetMapper.selectMaps(
+                new QueryWrapper<FixedAsset>()
+                        .select("department AS group_key",
+                                "COUNT(*) AS cnt",
+                                "SUM(original_value) AS total_value")
+                        .groupBy("department"));
         List<DepartmentStat> byDepartment = new ArrayList<>();
-        for (Map.Entry<String, List<FixedAsset>> entry : departmentGroups.entrySet()) {
-            byDepartment.add(new DepartmentStat(entry.getKey(), entry.getValue().size(),
-                    sumOriginalValue(entry.getValue())));
+        for (Map<String, Object> row : departmentRows) {
+            byDepartment.add(new DepartmentStat(mapString(row.get("group_key")),
+                    mapLong(row.get("cnt")), mapDecimal(row.get("total_value"))));
         }
+        byDepartment.sort(Comparator.comparing(DepartmentStat::getDepartment));
 
         return new FixedAssetStatisticsResponse(byCategory, byYear, byDepartment);
     }
 
+    @Transactional
     public FixedAssetVO create(FixedAssetRequest request, String clientIp) {
         LoginUser current = requireCurrentUser();
         String assetCode = request.getAssetCode().trim();
@@ -239,6 +242,7 @@ public class FixedAssetService {
         return toVOList(List.of(saved)).get(0);
     }
 
+    @Transactional
     public FixedAssetVO update(Long id, FixedAssetRequest request, String clientIp) {
         LoginUser current = requireCurrentUser();
         FixedAsset existing = fixedAssetMapper.selectById(id);
@@ -279,6 +283,7 @@ public class FixedAssetService {
         return toVOList(List.of(updated)).get(0);
     }
 
+    @Transactional
     public void delete(Long id, String clientIp) {
         LoginUser current = requireCurrentUser();
         FixedAsset existing = fixedAssetMapper.selectById(id);
@@ -365,12 +370,38 @@ public class FixedAssetService {
         return new Depreciation(usedYears, remainingValue, depreciationTip);
     }
 
-    private BigDecimal sumOriginalValue(List<FixedAsset> group) {
-        return group.stream()
-                .map(FixedAsset::getOriginalValue)
-                .filter(Objects::nonNull)
-                .reduce(BigDecimal.ZERO, BigDecimal::add)
-                .setScale(2, RoundingMode.HALF_UP);
+    private String mapString(Object value) {
+        return value == null ? null : String.valueOf(value);
+    }
+
+    private Integer mapInteger(Object value) {
+        if (value == null) {
+            return null;
+        }
+        if (value instanceof Number number) {
+            return number.intValue();
+        }
+        return Integer.valueOf(String.valueOf(value));
+    }
+
+    private long mapLong(Object value) {
+        if (value == null) {
+            return 0L;
+        }
+        if (value instanceof Number number) {
+            return number.longValue();
+        }
+        return Long.parseLong(String.valueOf(value));
+    }
+
+    private BigDecimal mapDecimal(Object value) {
+        if (value == null) {
+            return BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
+        }
+        BigDecimal decimal = value instanceof BigDecimal
+                ? (BigDecimal) value
+                : new BigDecimal(String.valueOf(value));
+        return decimal.setScale(2, RoundingMode.HALF_UP);
     }
 
     private SFunction<FixedAsset, ?> resolveSortColumn(String field) {

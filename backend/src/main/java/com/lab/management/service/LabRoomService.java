@@ -20,6 +20,7 @@ import com.lab.management.security.UserContext;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
 import java.util.List;
@@ -119,6 +120,7 @@ public class LabRoomService {
                 room.getOccupancyInfo(), room.getRemark(), room.getCreatedAt(), room.getUpdatedAt(), devices);
     }
 
+    @Transactional
     public LabRoom create(LabRoomCreateRequest request, String clientIp) {
         LoginUser current = requireCurrentUser();
 
@@ -152,6 +154,7 @@ public class LabRoomService {
         return saved != null ? saved : room;
     }
 
+    @Transactional
     public LabRoom update(Long id, LabRoomUpdateRequest request, String clientIp) {
         LoginUser current = requireCurrentUser();
         LabRoom existing = labRoomMapper.selectById(id);
@@ -182,6 +185,7 @@ public class LabRoomService {
         return updated;
     }
 
+    @Transactional
     public LabRoom updateStatus(Long id, String status, String clientIp) {
         LoginUser current = requireCurrentUser();
         if (!ALLOWED_STATUS.contains(status)) {
@@ -201,6 +205,7 @@ public class LabRoomService {
         return updated;
     }
 
+    @Transactional
     public void delete(Long id, String clientIp) {
         LoginUser current = requireCurrentUser();
         LabRoom existing = labRoomMapper.selectById(id);

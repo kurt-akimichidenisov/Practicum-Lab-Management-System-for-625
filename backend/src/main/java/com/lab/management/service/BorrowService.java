@@ -12,10 +12,12 @@ import com.lab.management.dto.BorrowVO;
 import com.lab.management.entity.Equipment;
 import com.lab.management.entity.EquipmentBorrow;
 import com.lab.management.entity.EquipmentStatusLog;
+import com.lab.management.entity.LabRoom;
 import com.lab.management.entity.SysUser;
 import com.lab.management.mapper.EquipmentBorrowMapper;
 import com.lab.management.mapper.EquipmentMapper;
 import com.lab.management.mapper.EquipmentStatusLogMapper;
+import com.lab.management.mapper.LabRoomMapper;
 import com.lab.management.mapper.SysUserMapper;
 import com.lab.management.security.LoginUser;
 import com.lab.management.security.UserContext;
@@ -48,6 +50,7 @@ public class BorrowService {
     private static final String EQUIPMENT_STATUS_IN_USE = "在用";
     private static final String BORROW_STATUS_BORROWING = "借用中";
     private static final String BORROW_STATUS_RETURNED = "已归还";
+    private static final String ROOM_STATUS_AVAILABLE = "可用";
     private static final Set<String> SORT_FIELDS = Set.of("borrowTime", "dueTime", "returnTime");
     private static final DateTimeFormatter BORROW_NO_TIME_FORMAT = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
     private static final int BORROW_NO_MAX_ATTEMPTS = 3;
@@ -56,17 +59,20 @@ public class BorrowService {
     private final EquipmentMapper equipmentMapper;
     private final EquipmentStatusLogMapper equipmentStatusLogMapper;
     private final SysUserMapper sysUserMapper;
+    private final LabRoomMapper labRoomMapper;
     private final OperLogService operLogService;
 
     public BorrowService(EquipmentBorrowMapper equipmentBorrowMapper,
                          EquipmentMapper equipmentMapper,
                          EquipmentStatusLogMapper equipmentStatusLogMapper,
                          SysUserMapper sysUserMapper,
+                         LabRoomMapper labRoomMapper,
                          OperLogService operLogService) {
         this.equipmentBorrowMapper = equipmentBorrowMapper;
         this.equipmentMapper = equipmentMapper;
         this.equipmentStatusLogMapper = equipmentStatusLogMapper;
         this.sysUserMapper = sysUserMapper;
+        this.labRoomMapper = labRoomMapper;
         this.operLogService = operLogService;
     }
 
@@ -151,8 +157,19 @@ public class BorrowService {
         int equipmentUpdated = equipmentMapper.update(null, new LambdaUpdateWrapper<Equipment>()
                 .eq(Equipment::getId, request.getEquipmentId())
                 .eq(Equipment::getStatus, EQUIPMENT_STATUS_IDLE)
+                .exists("SELECT 1 FROM lab_room WHERE lab_room.id = equipment.room_id"
+                        + " AND lab_room.status = '可用'")
                 .set(Equipment::getStatus, EQUIPMENT_STATUS_IN_USE));
         if (equipmentUpdated == 0) {
+            Equipment existing = equipmentMapper.selectById(request.getEquipmentId());
+            if (existing != null) {
+                LabRoom room = existing.getRoomId() == null
+                        ? null
+                        : labRoomMapper.selectById(existing.getRoomId());
+                if (room == null || !ROOM_STATUS_AVAILABLE.equals(room.getStatus())) {
+                    throw new BusinessException(Result.CODE_CONFLICT, "所在实训室不可用，不能借用");
+                }
+            }
             throw new BusinessException(Result.CODE_CONFLICT, "设备不是闲置状态，不能借用");
         }
         Equipment equipment = equipmentMapper.selectById(request.getEquipmentId());

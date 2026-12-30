@@ -83,6 +83,16 @@ public class EquipmentService {
 
     public PageResult<EquipmentVO> page(String keyword, String categoryCode, Long roomId, String status,
                                         Integer page, Integer size, String sortField, String sortOrder) {
+        return pageInternal(keyword, categoryCode, roomId, status, page, size, sortField, sortOrder, false);
+    }
+
+    public PageResult<EquipmentVO> idle(String keyword, Long roomId, Integer page, Integer size) {
+        return pageInternal(keyword, null, roomId, STATUS_IDLE, page, size, null, null, true);
+    }
+
+    private PageResult<EquipmentVO> pageInternal(String keyword, String categoryCode, Long roomId, String status,
+                                                 Integer page, Integer size, String sortField, String sortOrder,
+                                                 boolean onlyAvailableRoom) {
         int currentPage = resolvePage(page);
         int pageSize = resolveSize(size);
         String field = StringUtils.hasText(sortField) ? sortField.trim() : null;
@@ -110,6 +120,10 @@ public class EquipmentService {
         if (StringUtils.hasText(status)) {
             wrapper.eq(Equipment::getStatus, status.trim());
         }
+        if (onlyAvailableRoom) {
+            wrapper.exists("SELECT 1 FROM lab_room WHERE lab_room.id = equipment.room_id"
+                    + " AND lab_room.status = '可用'");
+        }
 
         if (field == null) {
             wrapper.orderByAsc(Equipment::getId);
@@ -125,10 +139,6 @@ public class EquipmentService {
 
         Page<Equipment> result = equipmentMapper.selectPage(new Page<>(currentPage, pageSize), wrapper);
         return new PageResult<>(toVOList(result.getRecords()), result.getTotal());
-    }
-
-    public PageResult<EquipmentVO> idle(String keyword, Long roomId, Integer page, Integer size) {
-        return page(keyword, null, roomId, STATUS_IDLE, page, size, null, null);
     }
 
     public EquipmentDetailResponse detail(Long id) {
@@ -152,6 +162,7 @@ public class EquipmentService {
         return new EquipmentDetailResponse(vo, currentBorrow);
     }
 
+    @Transactional
     public Equipment create(EquipmentCreateRequest request, String clientIp) {
         LoginUser current = requireCurrentUser();
         String equipmentCode = request.getEquipmentCode().trim();
@@ -184,6 +195,7 @@ public class EquipmentService {
         return saved != null ? saved : equipment;
     }
 
+    @Transactional
     public Equipment update(Long id, EquipmentUpdateRequest request, String clientIp) {
         LoginUser current = requireCurrentUser();
         Equipment existing = equipmentMapper.selectById(id);
@@ -267,6 +279,7 @@ public class EquipmentService {
         return equipmentMapper.selectById(id);
     }
 
+    @Transactional
     public void delete(Long id, String clientIp) {
         LoginUser current = requireCurrentUser();
         Equipment existing = equipmentMapper.selectById(id);
