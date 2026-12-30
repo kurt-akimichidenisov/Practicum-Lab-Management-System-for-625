@@ -18,11 +18,20 @@ import { ConsumablesPage } from '@/pages/consumables-page'
 import { PlaceholderPage } from '@/pages/placeholder-page'
 import { RoomDetailPage } from '@/pages/room-detail-page'
 import { RoomsPage } from '@/pages/rooms-page'
+import { SystemPage } from '@/pages/system-page'
 
 function MenuGuard({ menu, children }: { menu: string; children: ReactNode }) {
   const { user } = useAuth()
   if (!user || !user.menus.includes(menu)) {
     return <ForbiddenPage />
+  }
+  return <>{children}</>
+}
+
+function SysAdminGuard({ children }: { children: ReactNode }) {
+  const { user } = useAuth()
+  if (!user || !user.roles.includes('SYS_ADMIN')) {
+    return <Navigate to="/403" replace />
   }
   return <>{children}</>
 }
@@ -129,9 +138,11 @@ export default function App() {
             <Route
               path="/system"
               element={
-                <MenuGuard menu="system">
-                  <PlaceholderPage title="系统设置" />
-                </MenuGuard>
+                <SysAdminGuard>
+                  <MenuGuard menu="system">
+                    <SystemPage />
+                  </MenuGuard>
+                </SysAdminGuard>
               }
             />
             <Route path="/403" element={<ForbiddenPage />} />

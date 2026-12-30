@@ -295,3 +295,40 @@ export interface ConsumableMonthlyStat {
   outboundAmount: number
   inboundAmount: number
 }
+
+export interface SysUser {
+  id: number
+  username: string
+  realName: string
+  phone: string | null
+  department: string | null
+  status: number
+  roleCode: string | null
+  roleName: string | null
+  createdAt: string
+}
+
+export interface SysUserCreatePayload {
+  username: string
+  password: string
+  realName: string
+  phone: string | null
+  department: string | null
+  roleCode: string
+}
+
+export interface SysUserUpdatePayload {
+  realName: string
+  phone: string | null
+  department: string | null
+  roleCode: string
+}
+
+export interface SysUserStatusPayload {
+  status: 0 | 1
+}
+
+export interface ChangePasswordPayload {
+  oldPassword?: string
+  newPassword: string
+}
