@@ -12,6 +12,8 @@ import { NotFoundPage } from '@/pages/not-found-page'
 import { EquipmentDetailPage } from '@/pages/equipment-detail-page'
 import { EquipmentsPage } from '@/pages/equipments-page'
 import { BorrowsPage } from '@/pages/borrows-page'
+import { AssetDetailPage } from '@/pages/asset-detail-page'
+import { AssetsPage } from '@/pages/assets-page'
 import { PlaceholderPage } from '@/pages/placeholder-page'
 import { RoomDetailPage } from '@/pages/room-detail-page'
 import { RoomsPage } from '@/pages/rooms-page'
@@ -103,7 +105,15 @@ export default function App() {
               path="/assets"
               element={
                 <MenuGuard menu="asset">
-                  <PlaceholderPage title="固定资产" />
+                  <AssetsPage />
+                </MenuGuard>
+              }
+            />
+            <Route
+              path="/assets/:id"
+              element={
+                <MenuGuard menu="asset">
+                  <AssetDetailPage />
                 </MenuGuard>
               }
             />

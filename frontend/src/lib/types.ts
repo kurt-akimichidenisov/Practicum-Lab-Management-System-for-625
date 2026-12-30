@@ -147,3 +147,86 @@ export interface BorrowCreatePayload {
   remark?: string | null
   borrowerUsername?: string
 }
+
+export interface FixedAsset {
+  id: number
+  assetCode: string
+  assetName: string
+  assetCategory: string
+  categoryName: string | null
+  purchaseDate: string
+  purchaseYear: number
+  department: string
+  originalValue: number
+  usefulLifeYears: number
+  roomId: number | null
+  roomName: string | null
+  remark: string | null
+  usedYears: number
+  remainingValue: number
+  depreciationTip: string | null
+  createdAt: string
+  updatedAt: string
+}
+
+export interface AssetInventory {
+  id: number
+  inventoryNo: string
+  assetId: number
+  assetCode: string | null
+  assetName: string | null
+  inventoryDate: string
+  inventoryResult: string
+  inspectorId: number | null
+  inspectorName: string
+  remark: string | null
+  createdAt: string
+}
+
+export interface FixedAssetDetail extends FixedAsset {
+  inventories: AssetInventory[]
+}
+
+export interface FixedAssetPayload {
+  asset_code: string
+  asset_name: string
+  asset_category: string
+  purchase_date: string
+  department: string
+  original_value: number
+  useful_life_years: number
+  room_id: number | null
+  remark: string | null
+}
+
+export interface AssetInventoryCreatePayload {
+  assetId: number
+  inventoryDate: string
+  inventoryResult: string
+  remark: string | null
+}
+
+export interface AssetCategoryStat {
+  categoryCode: string
+  categoryName: string
+  count: number
+  originalValueTotal: number
+}
+
+export interface AssetYearStat {
+  purchaseYear: number
+  count: number
+  originalValueTotal: number
+}
+
+export interface AssetDepartmentStat {
+  department: string
+  count: number
+  originalValueTotal: number
+}
+
+export interface FixedAssetStatistics {
+  byCategory: AssetCategoryStat[]
+  byYear: AssetYearStat[]
+  byDepartment: AssetDepartmentStat[]
+}
