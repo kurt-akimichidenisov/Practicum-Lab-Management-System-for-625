@@ -9,6 +9,8 @@ import { getFirstAccessiblePath } from '@/lib/menus'
 import { ForbiddenPage } from '@/pages/forbidden-page'
 import { LoginPage } from '@/pages/login-page'
 import { NotFoundPage } from '@/pages/not-found-page'
+import { EquipmentDetailPage } from '@/pages/equipment-detail-page'
+import { EquipmentsPage } from '@/pages/equipments-page'
 import { PlaceholderPage } from '@/pages/placeholder-page'
 import { RoomDetailPage } from '@/pages/room-detail-page'
 import { RoomsPage } from '@/pages/rooms-page'
@@ -73,10 +75,18 @@ export default function App() {
               }
             />
             <Route
-              path="/equipment"
+              path="/equipments"
               element={
                 <MenuGuard menu="equipment">
-                  <PlaceholderPage title="设备台账" />
+                  <EquipmentsPage />
+                </MenuGuard>
+              }
+            />
+            <Route
+              path="/equipments/:id"
+              element={
+                <MenuGuard menu="equipment">
+                  <EquipmentDetailPage />
                 </MenuGuard>
               }
             />

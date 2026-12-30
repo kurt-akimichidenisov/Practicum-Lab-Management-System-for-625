@@ -58,3 +58,65 @@ export interface LabRoomCreatePayload {
 }
 
 export type LabRoomUpdatePayload = Omit<LabRoomCreatePayload, 'status'>
+
+export interface DictItem {
+  id: number
+  dictType: string
+  dictCode: string
+  dictName: string
+  sortOrder: number
+  status: number
+  remark: string | null
+  createdAt: string
+}
+
+export interface Equipment {
+  id: number
+  equipmentCode: string
+  equipmentName: string
+  categoryCode: string
+  categoryName: string | null
+  modelSpec: string | null
+  roomId: number
+  roomName: string | null
+  status: string
+  purchaseDate: string | null
+  unitPrice: number
+  remark: string | null
+  createdAt: string
+  updatedAt: string
+}
+
+export interface CurrentBorrow {
+  borrowerName: string | null
+  borrowTime: string
+  dueTime: string
+}
+
+export interface EquipmentDetail extends Equipment {
+  currentBorrow: CurrentBorrow | null
+}
+
+export interface EquipmentStatusLog {
+  id: number
+  equipmentId: number
+  beforeStatus: string
+  afterStatus: string
+  changeReason: string
+  operatorId: number | null
+  operatorName: string
+  changeTime: string
+}
+
+export interface EquipmentCreatePayload {
+  equipment_code: string
+  equipment_name: string
+  category_code: string
+  model_spec: string | null
+  room_id: number
+  unit_price: number
+  purchase_date: string | null
+  remark: string | null
+}
+
+export type EquipmentUpdatePayload = EquipmentCreatePayload
