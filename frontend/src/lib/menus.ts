@@ -22,7 +22,7 @@ export const MENU_ITEMS: MenuItem[] = [
   { code: 'equipment', label: '设备', path: '/equipments', icon: Monitor },
   { code: 'borrow', label: '借用', path: '/borrows', icon: ArrowLeftRight },
   { code: 'asset', label: '固定资产', path: '/assets', icon: Package },
-  { code: 'consumable', label: '耗材管理', path: '/consumables', icon: Boxes },
+  { code: 'consumable', label: '耗材', path: '/consumables', icon: Boxes },
   { code: 'system', label: '系统设置', path: '/system', icon: Settings },
 ]
 

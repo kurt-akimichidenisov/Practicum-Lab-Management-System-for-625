@@ -14,6 +14,7 @@ import { EquipmentsPage } from '@/pages/equipments-page'
 import { BorrowsPage } from '@/pages/borrows-page'
 import { AssetDetailPage } from '@/pages/asset-detail-page'
 import { AssetsPage } from '@/pages/assets-page'
+import { ConsumablesPage } from '@/pages/consumables-page'
 import { PlaceholderPage } from '@/pages/placeholder-page'
 import { RoomDetailPage } from '@/pages/room-detail-page'
 import { RoomsPage } from '@/pages/rooms-page'
@@ -121,7 +122,7 @@ export default function App() {
               path="/consumables"
               element={
                 <MenuGuard menu="consumable">
-                  <PlaceholderPage title="耗材管理" />
+                  <ConsumablesPage />
                 </MenuGuard>
               }
             />

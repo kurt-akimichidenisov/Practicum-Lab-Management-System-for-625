@@ -230,3 +230,68 @@ export interface FixedAssetStatistics {
   byYear: AssetYearStat[]
   byDepartment: AssetDepartmentStat[]
 }
+
+export interface Consumable {
+  id: number
+  consumableCode: string
+  consumableName: string
+  specModel: string | null
+  unit: string
+  refPrice: number
+  currentStock: number
+  minStockThreshold: number
+  lowStock: boolean
+  remark: string | null
+  createdAt: string
+  updatedAt: string
+}
+
+export interface ConsumablePayload {
+  consumable_code: string
+  consumable_name: string
+  spec_model: string | null
+  unit: string
+  ref_price: number
+  min_stock_threshold: number
+  remark: string | null
+}
+
+export interface ConsumableStockInPayload {
+  consumableId: number
+  quantity: number
+  unitPrice: number | null
+  remark: string | null
+}
+
+export interface ConsumableStockOutPayload {
+  consumableId: number
+  quantity: number
+  recipientUsername?: string
+  remark: string | null
+}
+
+export interface ConsumableStockRecord {
+  id: number
+  recordNo: string
+  consumableId: number
+  consumableCode: string | null
+  consumableName: string | null
+  unit: string | null
+  recordType: string
+  quantity: number
+  unitPrice: number
+  totalAmount: number
+  recipientId: number | null
+  recipientName: string | null
+  operatorId: number | null
+  operatorName: string
+  recordTime: string
+  remark: string | null
+}
+
+export interface ConsumableMonthlyStat {
+  month: number
+  outboundQuantity: number
+  outboundAmount: number
+  inboundAmount: number
+}
